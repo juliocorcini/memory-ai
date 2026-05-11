@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory AI - Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for carousel */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#4355b9",
+                        "primary-fixed-dim": "#bac3ff",
+                        "outline": "#757684",
+                        "on-secondary-fixed": "#051e28",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#cde6f4",
+                        "secondary-fixed": "#cde6f4",
+                        "background": "#fbf8ff",
+                        "surface-container": "#efedf6",
+                        "on-background": "#1a1b22",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f2eff9",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f2fc",
+                        "secondary": "#4a626d",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "surface-container-high": "#e9e7f0",
+                        "tertiary": "#6c3400",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fbf8ff",
+                        "primary": "#24389c",
+                        "tertiary-fixed": "#ffdcc6",
+                        "primary-fixed": "#dee0ff",
+                        "error": "#ba1a1a",
+                        "surface": "#fbf8ff",
+                        "surface-dim": "#dbd9e2",
+                        "tertiary-container": "#8f4700",
+                        "outline-variant": "#c5c5d4",
+                        "on-tertiary-fixed": "#301400",
+                        "on-surface": "#1a1b22",
+                        "on-primary-fixed": "#00105c",
+                        "primary-container": "#3f51b5",
+                        "inverse-surface": "#2f3037",
+                        "on-tertiary-container": "#ffc7a2",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#cacfff",
+                        "surface-container-highest": "#e3e1ea",
+                        "on-surface-variant": "#454652",
+                        "inverse-primary": "#bac3ff",
+                        "on-secondary-container": "#506873",
+                        "surface-variant": "#e3e1ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter-card": "16px",
+                        "unit": "4px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "metadata": ["Manrope"],
+                        "body-secondary": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "display-memory": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "body-main": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "metadata": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-secondary": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "h1": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-memory": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "h2": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-main": ["16px", { "lineHeight": "26px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-main antialiased min-h-screen relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-[#F8F9FA]/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-none shadow-none">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-xl mx-auto">
+<!-- Leading Avatar -->
+<button class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary hover:opacity-70 transition-opacity">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Close up portrait of a young professional woman with natural lighting, soft focus background, wearing a simple elegant blouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANPewfc3iyKlGeCmDLD1ga7zr6MnfgLBbpyihVbLKL63f-DHebLsd9UTMPvB4-QxSBloWN_CAKSbyy9-YF6CbtNHC1fPSlxdrK7LQKXkOUkfPzq-Cyq92Uii_ZWO8HloO53-y2SLr1mqfoCemNq3xJBP2BZhS0efGxzkIJPn7EHjpXgImv91NODaYD8Hyljn-hejLNegcNRoKtMnb6UNdCLhcyV6U_VXXa-W8_KByEbA1lFy_ZF5f-NHPzCmRFMY26WuZz06hhcEXT"/>
+</button>
+<!-- Headline -->
+<h1 class="text-indigo-600 dark:text-indigo-400 font-bold text-xl font-manrope font-semibold text-lg tracking-tight">Memory AI</h1>
+<!-- Trailing Icon -->
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-indigo-600 dark:text-indigo-400 hover:opacity-70 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary" data-icon="settings">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-6 pb-[120px] max-w-screen-md mx-auto">
+<!-- Daily Insight Card -->
+<section class="px-margin-page mb-stack-lg">
+<div class="relative overflow-hidden rounded-[24px] bg-surface-container-lowest border border-white/60 shadow-[0_4px_24px_rgb(0,0,0,0.04)] p-5 backdrop-blur-xl group">
+<!-- Subtle ambient glow -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary-fixed-dim/40 rounded-full blur-[40px] pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-h2 text-h2 text-on-surface">Daily Insight</h2>
+</div>
+<p class="text-base font-medium text-on-background leading-relaxed mb-3">
+                        You mentioned feeling overwhelmed with the Q3 product roadmap in 3 separate meetings this week.
+                    </p>
+<a class="inline-flex items-center gap-1 font-metadata text-metadata text-primary hover:text-primary-container transition-colors" href="#">
+                        Review related memories
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Features Carousel -->
+<section class="mb-stack-lg">
+<div class="px-margin-page mb-3">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Quick Access</h3>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-gutter-card px-margin-page pb-4 snap-x">
+<!-- Card 1 -->
+<button class="snap-start shrink-0 w-[120px] h-[110px] bg-surface-container-low rounded-xl flex flex-col items-center justify-center gap-3 p-4 border border-outline-variant/20 shadow-[0_2px_8px_rgb(0,0,0,0.02)] hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="font-metadata text-metadata text-on-surface text-center">People Hub</span>
+</button>
+<!-- Card 2 -->
+<button class="snap-start shrink-0 w-[120px] h-[110px] bg-surface-container-low rounded-xl flex flex-col items-center justify-center gap-3 p-4 border border-outline-variant/20 shadow-[0_2px_8px_rgb(0,0,0,0.02)] hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined">record_voice_over</span>
+</div>
+<span class="font-metadata text-metadata text-on-surface text-center">Meeting Mode</span>
+</button>
+<!-- Card 3 -->
+<button class="snap-start shrink-0 w-[120px] h-[110px] bg-surface-container-low rounded-xl flex flex-col items-center justify-center gap-3 p-4 border border-outline-variant/20 shadow-[0_2px_8px_rgb(0,0,0,0.02)] hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">view_timeline</span>
+</div>
+<span class="font-metadata text-metadata text-on-surface text-center">Weekly Digest</span>
+</button>
+<!-- Card 4 -->
+<button class="snap-start shrink-0 w-[120px] h-[110px] bg-surface-container-low rounded-xl flex flex-col items-center justify-center gap-3 p-4 border border-outline-variant/20 shadow-[0_2px_8px_rgb(0,0,0,0.02)] hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-error-container/40 text-error flex items-center justify-center">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="font-metadata text-metadata text-on-surface text-center">Reports</span>
+</button>
+</div>
+</section>
+<!-- Recent Memories Feed -->
+<section class="px-margin-page flex flex-col gap-gutter-card">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-h2 text-h2 text-on-surface">Recent Flow</h3>
+<button class="font-metadata text-metadata text-primary">View All</button>
+</div>
+<!-- Standard Memory Card -->
+<article class="relative bg-surface-container-lowest/80 backdrop-blur-xl rounded-[20px] p-5 shadow-[0_4px_20px_rgb(0,0,0,0.03)] border border-white/50 pl-6">
+<!-- Category Color Indicator Line -->
+<div class="absolute left-0 top-6 bottom-6 w-[3px] bg-tertiary rounded-r-full"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex gap-2 items-center">
+<span class="bg-tertiary-container/10 text-tertiary px-2.5 py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Work</span>
+<span class="font-metadata text-metadata text-on-surface-variant">10:30 AM</span>
+</div>
+<button aria-label="More options" class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<h4 class="font-h2 text-h2 text-on-background mb-1">Project Apollo Sync</h4>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant mb-4 line-clamp-2">
+                    Discussed the timeline delays with engineering. Sarah agreed to allocate two more developers by next week to catch up on the backend integration.
+                </p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex -space-x-2">
+<img alt="Sarah" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Small circular avatar of a smiling woman with dark hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8dzfxjGarutqso1LhXu_V1REFq24gA8f5eBPdBQKsaAf91W5LJvgKxVbjHt-8Hd5lQVQEvDJ7QGUX_fnJqrEqDlSgkGR6I4b_Rp43l3ThRkYihlq2z2fsnDQgT8NURJ95eHun9sWrMKrqcoiv9JJhpgdluPH38CEwWBGQM3uAb7BSLgXTp0m1-8PFGwq15KJCP1bG5uBLAmPFy7PD23i-DpABMFrauLhaOhtS9I3fVpEROqMXmS0f7h08RmxpYJrHEyDqEZqYA9jV"/>
+<img alt="David" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Small circular avatar of a young man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcZeGiWj-W0jeXe_rw4gSdYotBzZhqtuChWMe4gWVKgMW4xVT1gytKvXrIqhfqVgL6jI343cTFUlU3nj1VmDszNIAGV6G8Mj5mp6Y7g3O1HoDb51PqOK4te0SG_scbng4TK8tAGoSXlt8wNBtNpvTmSaOjGH39O72l9nDiCqD4NNfev2gORoeK9lrv7kJ7jBNdvYHuSlm60QOfcu_ovMJERSTAzKHxOtk3rAbT5PoVI6b1CcxXDRKTaSes_MVkQ6yd7TX7HhRqLHP-"/>
+</div>
+<div class="flex gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">mic</span>
+<span class="font-metadata text-[10px]">14 mins</span>
+</div>
+</div>
+</article>
+<!-- Processing Memory Card -->
+<article class="relative bg-surface-container-lowest/40 backdrop-blur-sm rounded-[20px] p-5 border border-outline-variant/10 pl-6 opacity-70">
+<div class="absolute left-0 top-6 bottom-6 w-[3px] bg-primary-fixed-dim rounded-r-full"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex gap-2 items-center">
+<span class="bg-surface-container-high text-on-surface-variant px-2.5 py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] animate-spin" style="animation-duration: 3s;">sync</span>
+                            Processing
+                        </span>
+<span class="font-metadata text-metadata text-on-surface-variant">Just now</span>
+</div>
+</div>
+<div class="space-y-3 mt-4">
+<div class="h-5 bg-surface-variant rounded-md w-3/4"></div>
+<div class="h-4 bg-surface-container-high rounded-md w-full"></div>
+<div class="h-4 bg-surface-container-high rounded-md w-2/3"></div>
+</div>
+</article>
+<!-- Standard Memory Card 2 -->
+<article class="relative bg-surface-container-lowest/80 backdrop-blur-xl rounded-[20px] p-5 shadow-[0_4px_20px_rgb(0,0,0,0.03)] border border-white/50 pl-6">
+<div class="absolute left-0 top-6 bottom-6 w-[3px] bg-secondary rounded-r-full"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex gap-2 items-center">
+<span class="bg-secondary-container/30 text-secondary px-2.5 py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Personal</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Yesterday</span>
+</div>
+</div>
+<h4 class="font-h2 text-h2 text-on-background mb-1">Book Recommendations</h4>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant mb-0 line-clamp-2">
+                    Note to self: Check out "Thinking, Fast and Slow" and the new sci-fi novel Marcus mentioned during coffee.
+                </p>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl fixed bottom-0 w-full rounded-t-[32px] border-t border-white/20 backdrop-blur-md shadow-[0_-8px_30px_rgb(0,0,0,0.04)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-[90px] pb-6">
+<!-- Home (Active) -->
+<a aria-label="home" class="flex items-center justify-center text-indigo-600 dark:text-indigo-400 scale-110 flex-col gap-1 w-12 h-12" href="#">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-medium leading-none">Home</span>
+</a>
+<!-- Explore -->
+<a aria-label="explore" class="flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full flex-col gap-1 w-12 h-12" href="#">
+<span class="material-symbols-outlined text-[24px]">search</span>
+<span class="text-[10px] font-medium leading-none">Explore</span>
+</a>
+<!-- Capture / Add (Prominent Center) -->
+<div class="relative -top-6">
+<button aria-label="add" class="w-[72px] h-[72px] bg-[#3F51B5] text-white rounded-full shadow-[0_8px_20px_rgba(63,81,181,0.3)] flex items-center justify-center hover:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<!-- Calendar -->
+<a aria-label="calendar_today" class="flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full flex-col gap-1 w-12 h-12" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+<span class="text-[10px] font-medium leading-none">Calendar</span>
+</a>
+<!-- AI Assistant -->
+<a aria-label="smart_toy" class="flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full flex-col gap-1 w-12 h-12" href="#">
+<span class="material-symbols-outlined text-[24px]">auto_awesome</span>
+<span class="text-[10px] font-medium leading-none">AI Chat</span>
+</a>
+</nav>
+</body></html>

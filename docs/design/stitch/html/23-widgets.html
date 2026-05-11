@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Android Widgets Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#8f4700",
+                    "primary": "#24389c",
+                    "primary-fixed": "#dee0ff",
+                    "secondary-fixed": "#cde6f4",
+                    "on-primary-fixed": "#00105c",
+                    "on-primary-container": "#cacfff",
+                    "surface-container-highest": "#e3e1ea",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c5c5d4",
+                    "background": "#fbf8ff",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "tertiary-fixed": "#ffdcc6",
+                    "tertiary": "#6c3400",
+                    "primary-fixed-dim": "#bac3ff",
+                    "on-tertiary-container": "#ffc7a2",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#cde6f4",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efedf6",
+                    "surface": "#fbf8ff",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "surface-dim": "#dbd9e2",
+                    "outline": "#757684",
+                    "surface-container-low": "#f4f2fc",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#051e28",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#506873",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#293ca0",
+                    "on-background": "#1a1b22",
+                    "secondary": "#4a626d",
+                    "on-surface": "#1a1b22",
+                    "inverse-surface": "#2f3037",
+                    "inverse-primary": "#bac3ff",
+                    "surface-variant": "#e3e1ea",
+                    "surface-bright": "#fbf8ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#ffb784",
+                    "surface-tint": "#4355b9",
+                    "primary-container": "#3f51b5",
+                    "on-tertiary-fixed": "#301400",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e9e7f0",
+                    "on-surface-variant": "#454652",
+                    "inverse-on-surface": "#f2eff9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-page": "24px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "gutter-card": "16px"
+            },
+            "fontFamily": {
+                    "label-caps": [
+                            "Manrope"
+                    ],
+                    "h1": [
+                            "Manrope"
+                    ],
+                    "display-memory": [
+                            "Manrope"
+                    ],
+                    "body-main": [
+                            "Manrope"
+                    ],
+                    "body-secondary": [
+                            "Manrope"
+                    ],
+                    "metadata": [
+                            "Manrope"
+                    ],
+                    "h2": [
+                            "Manrope"
+                    ]
+            },
+            "fontSize": {
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "h1": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-memory": [
+                            "24px",
+                            {
+                                    "lineHeight": "34px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-main": [
+                            "16px",
+                            {
+                                    "lineHeight": "26px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-secondary": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "metadata": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "h2": [
+                            "17px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-main min-h-screen relative overflow-x-hidden flex flex-col items-center justify-start antialiased">
+<!-- Mock Android Wallpaper Background -->
+<div class="fixed inset-0 z-[-1] pointer-events-none">
+<img alt="" class="w-full h-full object-cover opacity-40 blur-3xl" data-alt="Soft, abstract fluid gradient wallpaper in light pastel blues, lavenders, and whites, providing a clean, airy, and minimal backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_9YtCzgb1TEZCOdLBeAePzRcd8G6aUXbBDuL5LqqPGjBQo4ZHozBjSFodsUgWWlkaPsWpdX-mp00qxAWsF6-chOrUDcMhFDz84u2Ol1osnSnlFgQCJlirHbj_7TsEmWtu3IReNgXawiQVwtjXg1JNMTJGH-FyHvtLPRVCvG6x7YR1uNa_nLwRGAolAKGYj0z2Bydt5OTReglYrvYseIkYWEc3xRTSDfKhrrW3Y63CArwRIj7zHKdw_L7VafD6IveaTER0DVXu4EzI"/>
+</div>
+<!-- Top App Bar (Simplified for Preview Context) -->
+<header class="bg-white/70 backdrop-blur-2xl border-b border-surface-container-highest shadow-sm w-full top-0 sticky z-50 flex justify-between items-center px-6 py-3">
+<div class="flex items-center gap-stack-sm text-primary">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low rounded-full p-1 transition-colors">arrow_back</span>
+</div>
+<div class="font-h1 text-h1 text-on-surface tracking-tight">Widget Gallery</div>
+<div class="flex items-center gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low rounded-full p-1 transition-colors">more_vert</span>
+</div>
+</header>
+<main class="w-full max-w-md px-margin-page py-stack-lg flex flex-col gap-stack-lg relative z-10">
+<!-- Presentation Header -->
+<div class="text-center mb-stack-sm">
+<h2 class="font-display-memory text-display-memory text-on-surface mb-unit">Home Screen Widgets</h2>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant">Press and hold to add to your home screen.</p>
+</div>
+<!-- Widget 1: Quick Capture (Pill) -->
+<section class="flex flex-col gap-stack-sm items-center">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest self-start pl-unit">Quick Capture (4x1)</span>
+<div class="bg-white/80 backdrop-blur-3xl rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white p-unit flex items-center justify-between w-full relative overflow-hidden group hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)] transition-shadow duration-300">
+<!-- Subtle inner glow -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary-fixed/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<button class="flex-1 flex items-center justify-center py-2 px-4 gap-2 rounded-full hover:bg-surface-container-low transition-colors group/btn">
+<span class="material-symbols-outlined text-on-surface-variant group-hover/btn:text-primary transition-colors">search</span>
+<span class="font-body-secondary text-body-secondary text-on-surface-variant group-hover/btn:text-primary transition-colors">Search</span>
+</button>
+<div class="w-px h-6 bg-surface-container-highest mx-1"></div>
+<button class="flex-1 flex items-center justify-center py-2 px-4 gap-2 rounded-full hover:bg-surface-container-low transition-colors group/btn">
+<span class="material-symbols-outlined text-on-surface-variant group-hover/btn:text-primary transition-colors">edit_note</span>
+<span class="font-body-secondary text-body-secondary text-on-surface-variant group-hover/btn:text-primary transition-colors">Type</span>
+</button>
+<!-- Primary Action (Mic) -->
+<button class="bg-primary text-on-primary rounded-full h-12 w-12 flex items-center justify-center shadow-md shadow-primary/20 hover:scale-105 active:scale-95 transition-all ml-2 z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</div>
+</section>
+<!-- Widget 2: Today (Tasks/Events) -->
+<section class="flex flex-col gap-stack-sm items-center mt-stack-md">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest self-start pl-unit">Today (4x2)</span>
+<div class="bg-white/80 backdrop-blur-3xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white p-gutter-card flex flex-col gap-stack-sm w-full">
+<div class="flex justify-between items-center mb-unit">
+<h3 class="font-h2 text-h2 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+                        Today
+                    </h3>
+<span class="font-metadata text-metadata text-primary bg-primary-fixed px-2 py-1 rounded-full">Oct 24</span>
+</div>
+<!-- List Items -->
+<div class="flex flex-col gap-unit">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-lowest transition-colors">
+<div class="w-2 h-2 rounded-full bg-primary shadow-sm shadow-primary/30"></div>
+<div class="flex-1 flex flex-col">
+<span class="font-body-main text-body-main text-on-surface leading-tight">Team meeting</span>
+<span class="font-metadata text-metadata text-on-surface-variant">10:00 AM • Zoom</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-lowest transition-colors">
+<div class="w-2 h-2 rounded-full bg-tertiary-container shadow-sm shadow-tertiary-container/30"></div>
+<div class="flex-1 flex flex-col">
+<span class="font-body-main text-body-main text-on-surface leading-tight">Call dentist</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Task • High Priority</span>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-container-highest flex justify-center">
+<button class="font-metadata text-metadata text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+                        View 3 more
+                        <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Widget 3: Recent Memories -->
+<section class="flex flex-col gap-stack-sm items-center mt-stack-md">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest self-start pl-unit">Recent Memories (4x3)</span>
+<div class="bg-white/80 backdrop-blur-3xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white p-gutter-card flex flex-col gap-stack-md w-full">
+<div class="flex justify-between items-center">
+<h3 class="font-h2 text-h2 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">history</span>
+                        Recent
+                    </h3>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] cursor-pointer hover:text-primary transition-colors">open_in_new</span>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Memory Card 1 -->
+<div class="bg-surface-container-lowest/60 rounded-lg p-3 flex gap-3 relative overflow-hidden group hover:bg-surface-container-lowest transition-colors cursor-pointer border border-surface-container-highest/50">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-l-lg opacity-80 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex-1 flex flex-col pl-1">
+<p class="font-body-secondary text-body-secondary text-on-surface line-clamp-2">Idea for the new onboarding flow: start with a quick voice capture instead of a form.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-[14px] text-primary">lightbulb</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Ideas • 2h ago</span>
+</div>
+</div>
+</div>
+<!-- Memory Card 2 -->
+<div class="bg-surface-container-lowest/60 rounded-lg p-3 flex gap-3 relative overflow-hidden group hover:bg-surface-container-lowest transition-colors cursor-pointer border border-surface-container-highest/50">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-l-lg opacity-80 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex-1 flex flex-col pl-1">
+<p class="font-body-secondary text-body-secondary text-on-surface line-clamp-2">Book flights to NYC for the conference next month. Check Delta options.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-[14px] text-secondary">flight</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Travel • Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

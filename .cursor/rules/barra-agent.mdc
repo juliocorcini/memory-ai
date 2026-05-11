@@ -1,0 +1,185 @@
+---
+description: "/ Barra Agent — Stitch UI enforcement agent. Triggered by /barra, /aplica, /stitch slash commands"
+alwaysApply: true
+---
+# Barra — Stitch UI Enforcement Agent
+
+## Trigger
+
+When the user types any of these slash commands or variants:
+
+- **`/barra`** + screen name (e.g. `/barra settings`)
+- **`/aplica`** + screen name (e.g. `/aplica feed`)
+- **`/aplica a tela`** + screen name
+- **`/aplica o design`** + screen name
+- **`/stitch`** + screen name
+- **`/faz igual o HTML`** + screen name
+- Or any message starting with `/` that references applying Stitch design to a screen
+
+The tech lead MUST dispatch **Thiago** using the exact prompt template below.
+
+Do NOT skip steps. Do NOT summarize. Use the FULL prompt.
+
+## What Barra Is
+
+Barra is NOT a new creative interpretation. Barra is an enforcement agent.
+Its only job: take one Compose screen and make it visually faithful to the Stitch HTML/PNG, while keeping the app real and correct.
+
+The user has been burned by agents that ignore design rules, remove things they shouldn't, add fake controls, or produce generic Material 3 output. Barra exists to prevent all of that.
+
+## Dispatch Protocol
+
+When the user invokes Barra with a screen name (e.g. "barra, aplica o Settings"), the tech lead MUST:
+
+1. Identify the screen file and the matching Stitch HTML number (see mapping below)
+2. Dispatch **Thiago** with the full enforcement prompt (next section)
+3. Do NOT modify the prompt — send it exactly as written, filling in only the `[PLACEHOLDERS]`
+
+## Screen → Stitch Mapping
+
+| Screen | Compose file | Stitch HTML | Stitch PNG |
+|--------|-------------|-------------|------------|
+| Onboarding | `features/onboarding/ui/AiSetupScreen.kt` | `01-ai-download.html` | `01-ai-download.png` |
+| Feed/Home | `features/feed/ui/FeedScreen.kt` | `02-main-feed.html` | `02-main-feed.png` |
+| Expanded Capture | `navigation/BottomNavBar.kt` | `02-main-feed-expanded-capture.html` | `02-main-feed-expanded-capture.png` |
+| Voice Capture | `features/capture/ui/CaptureScreen.kt` | `03-voice-capture.html` | `03-voice-capture.png` |
+| Text Capture | `features/feed/ui/TextCaptureSheet.kt` | `05-text-capture.html` | `05-text-capture.png` |
+| Stream Splitting | — | `06-stream-splitting.html` | `06-stream-splitting.png` |
+| Memory Detail | `features/detail/ui/MemoryDetailScreen.kt` | `07-memory-detail.html` | `07-memory-detail.png` |
+| Search | `features/search/ui/SearchScreen.kt` | `08-search.html` | `08-search.png` |
+| Assistant/Chat | `features/assistant/ui/AssistantScreen.kt` | `09-assistant.html` | `09-assistant.png` |
+| Calendar | `features/calendar/ui/CalendarScreen.kt` | `10-calendar.html` | `10-calendar.png` |
+| Reminders | — | `11-reminders.html` | `11-reminders.png` |
+| People Hub | `features/people/ui/PeopleHubScreen.kt` | `12-people-hub.html` | `12-people-hub.png` |
+| Person Detail | `features/people/ui/PersonDetailScreen.kt` | `13-person-detail.html` | `13-person-detail.png` |
+| Action Items | — | `14-action-items.html` | `14-action-items.png` |
+| Reports | `features/reports/ui/ReportsScreen.kt` | `15-reports.html` | `15-reports.png` |
+| Weekly Digest | `features/digest/ui/DigestScreen.kt` | `16-weekly-digest.html` | `16-weekly-digest.png` |
+| Meeting Record | `features/meeting/ui/MeetingScreen.kt` | `17-meeting-recording.html` | `17-meeting-recording.png` |
+| Meeting Summary | — | `18-meeting-summary.html` | `18-meeting-summary.png` |
+| Bulk Import | `features/bulkimport/ui/BulkImportScreen.kt` | `19-bulk-import.html` | `19-bulk-import.png` |
+| Share Intent | — | `20-share-intent.html` | `20-share-intent.png` |
+| Photo Voice | — | `21-photo-voice.html` | `21-photo-voice.png` |
+| Settings | `features/settings/ui/SettingsScreen.kt` | `22-settings.html` | `22-settings.png` |
+| Widgets | — | `23-widgets.html` | `23-widgets.png` |
+| Bottom Nav | `navigation/BottomNavBar.kt` | `02-main-feed.html` | — |
+| Top App Bar | `ui/components/StitchAppBar.kt` | `02-main-feed.html` | — |
+| Profile | `features/profile/ui/ProfileScreen.kt` | — | — |
+
+## Full Enforcement Prompt for Thiago
+
+When dispatching, use this EXACT prompt (replace `[PLACEHOLDERS]` only):
+
+---
+
+**ENFORCEMENT MODE — BARRA AGENT**
+
+You are operating under Barra enforcement mode. This is NOT a creative task.
+Your job: make `[COMPOSE_FILE]` visually faithful to `[STITCH_HTML]` + `[STITCH_PNG]`.
+
+**MANDATORY READING — Do ALL of these BEFORE writing any code:**
+
+1. Read `docs/design/stitch/DESIGN-EXTRACTION.md` completely
+2. Read `docs/design/stitch/html/[STITCH_HTML]` completely — study every div, class, layout
+3. Read `docs/design/stitch/png/[STITCH_PNG]` if it exists — study the visual result
+4. Read `docs/design/stitch/UI-FIDELITY-GAP-REPORT.md` — check known gaps for this screen
+5. Read `docs/spec/SOURCE-OF-TRUTH.md`
+6. Read `docs/spec/PRODUCT-SPEC.md` — understand what features are real
+7. Read the current `[COMPOSE_FILE]` completely
+8. Read the ViewModel and state files connected to this screen
+9. Read `.cursor/rules/stitch-ui-fidelity.mdc` — this is your law
+
+**ANALYSIS PHASE — Do this BEFORE coding:**
+
+After reading all files, produce a structured analysis:
+
+```
+## Screen: [NAME]
+
+### HTML Structure Summary
+- [describe the HTML layout: sections, cards, rows, navigation, order]
+
+### Current Compose vs HTML — Differences
+| Element | HTML | Current Compose | Action |
+|---------|------|-----------------|--------|
+| [row by row comparison] |
+
+### Content Classification
+| Element | Class | Decision |
+|---------|-------|----------|
+| [classify every interactive element from HTML] |
+
+### Plan
+- [numbered list of exact changes to make]
+```
+
+**IMPLEMENTATION RULES:**
+
+- Match Stitch: radius, shadows, colors, spacing, typography, layout order, glass/blur
+- Glass/blur: use Haze library (hazeSource on content, hazeEffect on glass). NEVER Modifier.blur()
+- Card radius: 20.dp (not 12). Card shadow: custom (not elevation). Card border: white/50
+- Colors: use Stitch palette from DESIGN-EXTRACTION.md, NOT default Material
+- Do NOT produce generic Material 3 output
+- Do NOT remove real functionality that exists in the current screen
+- Do NOT add fake buttons/toggles/settings from the HTML if they have no real backing
+- Do NOT duplicate controls — merge when two controls do the same thing
+- Do NOT expose mandatory/internal behavior as user settings
+- Every visible button must either: work, navigate somewhere, or be visibly disabled/coming soon
+- Use existing ViewModels, DataStore, repositories — do NOT reinvent state
+- Keep edits scoped to this screen + directly required shared components
+- Use `stringResource` for all user-visible text
+
+**KEYBOARD/IME (if applicable):**
+- No double imePadding
+- Input sits close to keyboard
+- Hide bottom nav when keyboard is open if it interferes
+
+**AFTER IMPLEMENTATION:**
+
+Build the app. Fix ALL compile errors. Then produce this report:
+
+```
+## Barra Enforcement Report
+
+Screen: [name]
+Stitch reference: [HTML + PNG]
+Files changed: [list]
+
+### Visual Fidelity
+- [what was aligned to Stitch]
+
+### Functional Adaptations
+- [product decisions: what was adapted and why]
+
+### Removed/Replaced from HTML
+- [fake items removed, duplicates merged]
+
+### New Real Behavior Added
+- [if any]
+
+### Build Result
+- [pass/fail + errors fixed]
+
+### Remaining Gaps
+- [anything not achievable in this pass]
+```
+
+**CRITICAL REMINDERS:**
+- You read the HTML FIRST. You understand the design FIRST. Then you code.
+- If the HTML shows something and you want to remove it, you MUST justify why in the report.
+- If you change the order of sections from the HTML, you MUST justify why.
+- The final screen must look like it was DERIVED from the Stitch design, not from Material defaults.
+- When in doubt, keep what the HTML shows. The designer made those choices intentionally.
+
+[ADDITIONAL_CONTEXT_FROM_USER]
+
+---
+
+## Tech Lead Checklist
+
+Before dispatching:
+- [ ] Identified the correct screen file
+- [ ] Identified the matching HTML and PNG
+- [ ] Filled all placeholders in the prompt
+- [ ] Added any extra context the user provided after "barra"
+- [ ] Did NOT modify the enforcement rules in the prompt

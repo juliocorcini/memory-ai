@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Memory Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#454652",
+                    "secondary": "#4a626d",
+                    "on-secondary-container": "#506873",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f2eff9",
+                    "tertiary-container": "#8f4700",
+                    "surface-variant": "#e3e1ea",
+                    "surface-container-high": "#e9e7f0",
+                    "surface-container-highest": "#e3e1ea",
+                    "secondary-container": "#cde6f4",
+                    "surface-bright": "#fbf8ff",
+                    "primary-fixed-dim": "#bac3ff",
+                    "on-tertiary-container": "#ffc7a2",
+                    "primary": "#24389c",
+                    "surface": "#fbf8ff",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "primary-fixed": "#dee0ff",
+                    "tertiary-fixed-dim": "#ffb784",
+                    "surface-container-low": "#f4f2fc",
+                    "inverse-surface": "#2f3037",
+                    "on-secondary-fixed": "#051e28",
+                    "tertiary": "#6c3400",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#757684",
+                    "outline-variant": "#c5c5d4",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#cde6f4",
+                    "on-background": "#1a1b22",
+                    "on-tertiary-fixed": "#301400",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#4355b9",
+                    "inverse-primary": "#bac3ff",
+                    "primary-container": "#3f51b5",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "on-primary-fixed-variant": "#293ca0",
+                    "on-primary-fixed": "#00105c",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#dbd9e2",
+                    "background": "#fbf8ff",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "on-primary-container": "#cacfff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#efedf6",
+                    "on-surface": "#1a1b22"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "gutter-card": "16px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "margin-page": "24px"
+            },
+            "fontFamily": {
+                    "body-secondary": ["Manrope"],
+                    "metadata": ["Manrope"],
+                    "body-main": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "display-memory": ["Manrope"],
+                    "h1": ["Manrope"],
+                    "label-caps": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-secondary": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "metadata": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-main": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "h2": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-memory": ["24px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #3f51b5; /* primary-container */
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #3f51b5; /* primary-container */
+        }
+        .toggle-checkbox:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-main min-h-screen pb-[120px]">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 border-none shadow-sm shadow-[0_4px_20px_rgba(0,0,0,0.05)] bg-[#F8F9FA]/80 backdrop-blur-lg dark:bg-slate-950/80">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="text-indigo-700 dark:text-indigo-400 font-bold hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200 p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-manrope text-lg font-semibold tracking-tight text-indigo-600 dark:text-indigo-400">Settings</h1>
+</div>
+<!-- Settings page, trailing icon suppressed or changed as appropriate, but keeping structural consistency. Here we use an empty div or user avatar if needed. Decided to leave empty for a cleaner settings view since it's a sub-page. -->
+</div>
+</header>
+<main class="px-margin-page mt-stack-md flex flex-col gap-stack-lg max-w-3xl mx-auto">
+<!-- User Profile Quick View -->
+<section class="flex items-center gap-4 p-gutter-card bg-surface-container/50 backdrop-blur-xl rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-dim">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close up portrait of young professional woman smiling softly, natural daylight, soft background blur, professional yet approachable vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAez3LkbuwF8WwT2KtSa25kgen36efxyNRWHHULmwHGb2t5ayHVW3qp5IqjNwGDLlzRkotcUKFysYmhq2Zi-SvoKeHBWq1c5AP6ztWz1m2A56CvrBAxr1WSTPA5FqwP7Ux3Wl3t2-9SPHamtqPS-mi6-GC7PcbrQ7dA_iX-N8wmMkGKXEZwmmTFY0ORpBP8Pn5dxX4rIyQHRic6GMcNel3VQhsVN6CA0jbecrqSn36A81GHu0Hj6eclLhzcbhkxc-JIR9ypd1VmlqpW"/>
+</div>
+<div class="flex-1">
+<h2 class="font-h2 text-on-surface">Sarah Connor</h2>
+<p class="font-body-secondary text-on-surface-variant">sarah.c@example.com</p>
+</div>
+<button class="text-primary hover:bg-primary-fixed/50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</section>
+<!-- Settings Groups -->
+<div class="flex flex-col gap-stack-lg">
+<!-- Capture Group -->
+<section class="flex flex-col gap-stack-sm">
+<h3 class="font-label-caps text-secondary ml-2">Capture</h3>
+<div class="bg-surface-container/50 backdrop-blur-xl rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden divide-y divide-outline-variant/30">
+<!-- Item -->
+<div class="flex items-center justify-between p-gutter-card">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="mic">mic</span>
+<div>
+<h4 class="font-body-main text-on-surface">Always Listening</h4>
+<p class="font-metadata text-on-surface-variant">Automatically capture context when app is open</p>
+</div>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10" id="toggle-always-listen" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle-always-listen"></label>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center justify-between p-gutter-card">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="location_on">location_on</span>
+<div>
+<h4 class="font-body-main text-on-surface">Location Tagging</h4>
+<p class="font-metadata text-on-surface-variant">Append geodata to new memories</p>
+</div>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10" id="toggle-location" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle-location"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Intelligence Group -->
+<section class="flex flex-col gap-stack-sm">
+<h3 class="font-label-caps text-secondary ml-2">Intelligence</h3>
+<div class="bg-surface-container/50 backdrop-blur-xl rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden divide-y divide-outline-variant/30">
+<!-- Item -->
+<div class="flex items-center justify-between p-gutter-card">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="psychology">psychology</span>
+<div>
+<h4 class="font-body-main text-on-surface">Auto-Categorization</h4>
+<p class="font-metadata text-on-surface-variant">AI predicts tags based on content</p>
+</div>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10" id="toggle-auto-cat" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle-auto-cat"></label>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center justify-between p-gutter-card">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="summarize">summarize</span>
+<div>
+<h4 class="font-body-main text-on-surface">Daily Summaries</h4>
+<p class="font-metadata text-on-surface-variant">Generate a digest of yesterday's notes</p>
+</div>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10" id="toggle-daily-sum" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle-daily-sum"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Model Group -->
+<section class="flex flex-col gap-stack-sm">
+<h3 class="font-label-caps text-secondary ml-2">AI Model</h3>
+<div class="bg-surface-container/50 backdrop-blur-xl rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden divide-y divide-outline-variant/30">
+<!-- Item -->
+<button class="w-full flex items-center justify-between p-gutter-card hover:bg-surface-dim/30 transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="memory">memory</span>
+<div>
+<h4 class="font-body-main text-on-surface">Model Selection</h4>
+<p class="font-metadata text-on-surface-variant">Currently using Clarity-v4 (Fast)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Item -->
+<button class="w-full flex items-center justify-between p-gutter-card hover:bg-surface-dim/30 transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="tune">tune</span>
+<div>
+<h4 class="font-body-main text-on-surface">Response Persona</h4>
+<p class="font-metadata text-on-surface-variant">Set to 'Objective &amp; Direct'</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Privacy Group -->
+<section class="flex flex-col gap-stack-sm">
+<h3 class="font-label-caps text-secondary ml-2">Privacy &amp; Data</h3>
+<div class="bg-surface-container/50 backdrop-blur-xl rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden divide-y divide-outline-variant/30">
+<!-- Item -->
+<div class="flex items-center justify-between p-gutter-card">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="cloud_off">cloud_off</span>
+<div>
+<h4 class="font-body-main text-on-surface">Local Processing Only</h4>
+<p class="font-metadata text-on-surface-variant">Disable cloud sync for max privacy</p>
+</div>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10" id="toggle-local-only" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle-local-only"></label>
+</div>
+</div>
+<!-- Item -->
+<button class="w-full flex items-center justify-between p-gutter-card hover:bg-surface-dim/30 transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error" data-icon="delete_forever">delete_forever</span>
+<div>
+<h4 class="font-body-main text-error">Clear All Data</h4>
+<p class="font-metadata text-error/70">Permanently delete stored memories</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error/50" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</div>
+<div class="text-center mt-stack-md mb-stack-lg">
+<p class="font-metadata text-outline">Memory Assistant v2.4.1</p>
+</div>
+</main>
+<!-- Navigation suppressed for linear/focused 'Settings' screen -->
+</body></html>

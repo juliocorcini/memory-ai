@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory AI - Text Capture</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Brand Anchors -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#8f4700",
+                    "on-secondary-container": "#506873",
+                    "on-error-container": "#93000a",
+                    "background": "#fbf8ff",
+                    "on-primary-fixed-variant": "#293ca0",
+                    "on-primary-fixed": "#00105c",
+                    "secondary-container": "#cde6f4",
+                    "on-surface": "#1a1b22",
+                    "on-background": "#1a1b22",
+                    "secondary": "#4a626d",
+                    "on-surface-variant": "#454652",
+                    "tertiary-fixed": "#ffdcc6",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#fbf8ff",
+                    "secondary-fixed": "#cde6f4",
+                    "primary-fixed": "#dee0ff",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#ffc7a2",
+                    "surface-tint": "#4355b9",
+                    "surface-container": "#efedf6",
+                    "outline": "#757684",
+                    "inverse-primary": "#bac3ff",
+                    "primary-fixed-dim": "#bac3ff",
+                    "on-primary-container": "#cacfff",
+                    "inverse-on-surface": "#f2eff9",
+                    "inverse-surface": "#2f3037",
+                    "outline-variant": "#c5c5d4",
+                    "surface-container-low": "#f4f2fc",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "surface-container-high": "#e9e7f0",
+                    "primary-container": "#3f51b5",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dbd9e2",
+                    "on-secondary-fixed": "#051e28",
+                    "surface-variant": "#e3e1ea",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb784",
+                    "surface": "#fbf8ff",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e3e1ea",
+                    "tertiary": "#6c3400",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "on-tertiary-fixed": "#301400",
+                    "primary": "#24389c",
+                    "on-tertiary-fixed-variant": "#713700"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-page": "24px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "gutter-card": "16px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "h2": ["Manrope"],
+                    "h1": ["Manrope"],
+                    "metadata": ["Manrope"],
+                    "display-memory": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "body-main": ["Manrope"],
+                    "body-secondary": ["Manrope"]
+            },
+            "fontSize": {
+                    "h2": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "metadata": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-memory": ["24px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-main": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "body-secondary": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom scrollbar for textarea to keep it clean */
+        textarea::-webkit-scrollbar {
+            width: 4px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background-color: theme('colors.surface-variant');
+            border-radius: 4px;
+        }
+        /* Hide outline on focus for ultra-clean look */
+        textarea:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen text-on-background antialiased font-body-main overflow-hidden relative">
+<!-- ========================================== -->
+<!-- BACKGROUND LAYER (SIMULATED HOME SCREEN)   -->
+<!-- ========================================== -->
+<div aria-hidden="true" class="absolute inset-0 z-0 flex flex-col pointer-events-none select-none opacity-80" id="simulated-home">
+<!-- Background TopAppBar -->
+<header class="flex justify-between items-center px-6 py-4 w-full sticky top-0 z-10 border-none shadow-none bg-surface/80 backdrop-blur-xl">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person">person</span>
+</div>
+<h1 class="font-h1 text-h1 text-primary-container tracking-tighter">Memory AI</h1>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Background Content (Dummy Grid) -->
+<main class="flex-1 px-margin-page py-stack-lg space-y-stack-md opacity-60">
+<!-- Dummy Card 1 -->
+<div class="w-full h-32 bg-surface rounded-xl shadow-[0_4px_20px_rgba(36,56,156,0.05)] border border-white/40 flex items-start p-4 gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-tertiary-container"></div>
+<div class="flex-1">
+<p class="font-body-main text-body-main text-on-surface line-clamp-2">The coffee shop on 4th street has the best lighting for reading in the late afternoon.</p>
+</div>
+</div>
+<!-- Dummy Card 2 -->
+<div class="w-full h-48 bg-surface rounded-xl shadow-[0_4px_20px_rgba(36,56,156,0.05)] border border-white/40 flex items-start p-4 gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-primary-container"></div>
+<div class="flex-1 space-y-2">
+<p class="font-body-main text-body-main text-on-surface line-clamp-3">Project idea: A plant watering tracker that uses sonification. High pitch means dry, low rumble means overwatered.</p>
+</div>
+</div>
+<!-- Dummy Card 3 -->
+<div class="w-full h-24 bg-surface rounded-xl shadow-[0_4px_20px_rgba(36,56,156,0.05)] border border-white/40 flex items-start p-4 gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-secondary-container"></div>
+<div class="flex-1">
+<p class="font-body-main text-body-main text-on-surface">Call Mom on Tuesday.</p>
+</div>
+</div>
+</main>
+<!-- Background BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 w-full z-10 flex justify-around items-center px-8 pb-10 bg-surface/60 backdrop-blur-2xl rounded-full mx-6 mb-10 h-20 border border-white/20 shadow-[0_8px_32px_rgba(63,81,181,0.12)]">
+<div class="flex items-center justify-center text-primary-container scale-125"><span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span></div>
+<div class="flex items-center justify-center text-outline opacity-60"><span class="material-symbols-outlined" data-icon="bubble_chart">bubble_chart</span></div>
+<!-- Central Orb Placeholder -->
+<div class="relative w-16 h-16 -mt-8 bg-primary rounded-full shadow-lg flex items-center justify-center"></div>
+<div class="flex items-center justify-center text-outline opacity-60"><span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span></div>
+<div class="flex items-center justify-center text-outline opacity-60"><span class="material-symbols-outlined" data-icon="settings">settings</span></div>
+</nav>
+</div>
+<!-- ========================================== -->
+<!-- OVERLAY BACKDROP (LEVEL 3 ELEVATION)       -->
+<!-- ========================================== -->
+<div class="fixed inset-0 z-40 bg-on-background/10 backdrop-blur-[12px] transition-all duration-300"></div>
+<!-- ========================================== -->
+<!-- CAPTURE BOTTOM SHEET                       -->
+<!-- ========================================== -->
+<div class="fixed bottom-0 left-0 right-0 z-50 flex flex-col items-center justify-end h-full pointer-events-none pb-4 md:pb-8">
+<!-- Sheet Container -->
+<!-- Responsive constraint to prevent it from stretching too wide on desktop, 
+             acting as a floating sheet on larger screens, full width on mobile -->
+<div class="w-full max-w-2xl bg-surface rounded-t-[32px] md:rounded-[32px] shadow-[0_-12px_48px_rgba(36,56,156,0.15)] flex flex-col pointer-events-auto h-[530px] md:h-[500px] border border-white/50 relative overflow-hidden transition-transform duration-300 transform translate-y-0">
+<!-- Drag Handle (Visual affordance) -->
+<div class="w-full flex justify-center pt-4 pb-2 shrink-0">
+<div class="w-12 h-1.5 bg-surface-variant rounded-full opacity-80"></div>
+</div>
+<!-- Close Button (Top Right) -->
+<button class="absolute top-4 right-4 p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<!-- Main Input Area -->
+<div class="flex-1 px-margin-page pt-4 pb-2 flex flex-col relative">
+<!-- Date/Time Meta indicator (Subtle context) -->
+<div class="flex items-center gap-2 mb-4 text-on-surface-variant/70">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="font-metadata text-metadata uppercase tracking-wider">Just now</span>
+</div>
+<textarea autofocus="" class="w-full h-full flex-1 bg-transparent border-none p-0 resize-none font-body-main text-[20px] leading-[32px] text-on-surface placeholder:text-on-surface-variant/40 selection:bg-primary-container/20" placeholder="Type a memory..."></textarea>
+</div>
+<!-- Action Bar (Anchored to bottom of sheet) -->
+<div class="px-margin-page py-4 bg-surface/80 backdrop-blur-md border-t border-surface-variant/40 flex items-center justify-between shrink-0">
+<!-- Left: Tools -->
+<div class="flex items-center gap-2">
+<!-- Switch to Voice Mode (Primary secondary action) -->
+<button aria-label="Switch to voice mode" class="w-12 h-12 rounded-full bg-surface-container text-primary hover:bg-primary-container/10 transition-colors flex items-center justify-center group relative">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200" data-icon="mic" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mic</span>
+<!-- Tooltip indicator -->
+<span class="absolute -top-8 bg-inverse-surface text-inverse-on-surface font-metadata text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Voice Mode</span>
+</button>
+<!-- Formatting/Extra Tools (Subdued) -->
+<button class="w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="image">image</span>
+</button>
+<button class="w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="sell">sell</span>
+</button>
+</div>
+<!-- Right: Save Action -->
+<button class="h-12 px-6 bg-primary text-on-primary rounded-full font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 flex items-center gap-2">
+<span>Save</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- Simulated Virtual Keyboard Area (Visual Anchor for 'Keyboard-aware') -->
+<!-- In a real app, this space is taken by the OS keyboard. Adding a subtle spacer block for visual context in this mockup if viewed on desktop -->
+<div class="w-full h-[265px] bg-surface-container-low border-t border-surface-variant/30 flex items-center justify-center md:hidden pointer-events-auto">
+<span class="font-metadata text-metadata text-on-surface-variant/50">Virtual Keyboard Area</span>
+</div>
+</div>
+</body></html>

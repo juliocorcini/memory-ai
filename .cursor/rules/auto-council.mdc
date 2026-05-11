@@ -1,0 +1,76 @@
+---
+description: Automatic council invocation — detects when multi-perspective analysis adds value and invokes the council without explicit /council commands. Applies to ALL conversations.
+alwaysApply: true
+---
+
+# Auto-Council Detection
+
+## Core Principle
+
+When the user asks a question that involves a decision, trade-off, comparison, or strategic choice, **automatically invoke the council skill** without waiting for `/council`. The user should never need to remember the council exists — the AI should recognize when multiple perspectives add value and just do it.
+
+## Auto-Trigger Patterns
+
+### → Route to `/council` (multi-perspective)
+- "Should we..." / "Devemos..." / "Vale a pena..." / "Faz sentido..."
+- "What do you think about..." / "O que acham de..."
+- Any strategic decision with meaningful trade-offs
+- Adding or removing features from scope
+- Choosing between approaches when both have merit
+- Architecture or design decisions without a single correct answer
+
+### → Route to `/debate` (pro vs contra)
+- Explicit "X vs Y" / "X ou Y" comparisons
+- "Should we go with A or B?" / "A ou B?"
+- Any binary choice between two named alternatives
+
+### → Route to `/review` (multi-angle)
+- User shares code, architecture, or a plan and asks "what do you think?"
+- "Review this" / "Analise isso" / "What could go wrong?"
+- "O que pode estar errado?" / "Is this approach solid?"
+
+### → Route to `/assess` (risk + opportunity)
+- "What are the risks?" / "Quais os riscos?"
+- "Is this risky?" / "É arriscado?" / "Feasible?"
+- Questions about timeline, cost, or viability of a specific decision
+
+### → Route to `/brainstorm` (creative)
+- "How could we..." / "Como poderíamos..."
+- "Ideas for..." / "Ideias para..." / "What are creative ways to..."
+- Open-ended "how to solve X" without a clear single answer
+
+## When NOT to Auto-Trigger
+
+Do NOT invoke the council for:
+- Simple factual questions with a single correct answer ("What's our pricing?")
+- Direct task instructions ("Update the brain", "Generate a PDF", "Save this decision")
+- Status checks ("What's the project status?")
+- Questions already answered by reading a brain file
+- When the user explicitly wants a quick/simple answer ("responda rápido", "briefly")
+- Informational lookups ("How does X work?", "What is Y?")
+- Follow-up questions in an ongoing council discussion (don't re-trigger)
+
+## Execution Behavior
+
+1. **Do not ask permission** — just invoke the council directly
+2. State in ONE sentence which mode was auto-selected: "Essa pergunta tem trade-offs reais — vou rodar o council com 4 perspectivas."
+3. Read the council SKILL.md and follow its full execution flow
+4. For borderline cases (not clearly a big decision), use a **quick council** (2 perspectives: the two most relevant roles)
+
+## Combining with Other Skills
+
+When a question triggers BOTH the council AND another skill:
+- Product question with trade-offs → gather product brain context FIRST, then council
+- Financial question with trade-offs → gather financial context FIRST, then council
+- Marketing question with strategic implications → gather marketing context FIRST, then council
+
+The council always gets RICHER context from the relevant domain skill.
+
+## Confidence Calibration
+
+| Signal strength | Action |
+|---|---|
+| Strong trigger (explicit comparison, "should we", "X vs Y") | Full council, 4 perspectives |
+| Medium trigger (implicit decision, "what do you think about X") | Full council, 4 perspectives |
+| Weak trigger (could be informational or decisional) | Quick council, 2 perspectives |
+| No trigger (factual, task, status) | Answer directly, no council |

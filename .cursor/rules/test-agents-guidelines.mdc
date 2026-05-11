@@ -1,0 +1,63 @@
+---
+description: "Conventions and constraints for test agents Camila (creator) and Diego (executor). Covers folder structure, naming, test reports, and execution rules for Android/Kotlin."
+alwaysApply: false
+---
+
+# Test agents — guidelines
+
+## Golden rule
+
+**Never alter production source files.** Test agents only write to `{module}/src/test/` or `{module}/src/androidTest/`.
+
+## Execution ownership
+
+**Only Diego runs tests.** You must NEVER execute `./gradlew test` or `./gradlew connectedAndroidTest` directly. Before running any test, read `.cursor/agents/diego.md` and follow his workflow.
+
+**Only Camila creates tests.** You must NEVER write test code directly. Before creating any test, read `.cursor/agents/camila.md` and follow her workflow.
+
+## Folder structure
+
+```
+{module}/src/test/java/com/memoryai/       # Unit tests (JUnit5, Turbine, Room in-memory)
+{module}/src/androidTest/java/com/memoryai/ # Instrumented tests (Compose Testing, Espresso)
+```
+
+- Test classes: `{ClassName}Test.kt` or `{ClassName}IntegrationTest.kt`
+- Follow package structure matching the source under test
+
+## Execution commands
+
+- All unit tests: `./gradlew test`
+- Module unit tests: `./gradlew :app:testDebugUnitTest`
+- Specific class: `./gradlew :app:testDebugUnitTest --tests "com.memoryai.SomeTest"`
+- Instrumented: `./gradlew :app:connectedDebugAndroidTest`
+- With continuation: add `--continue` to collect all failures
+
+## Test report structure
+
+Every test report in `.cursor/docs/reports/` must contain:
+
+1. **Use case flow** — step-by-step description
+2. **Files involved** — list of source files analyzed
+3. **Test plan** — a checklist divided into unit and instrumented sections. Each item uses:
+   - `- [ ]` — pending
+   - `- [x]` — implemented
+   - `- [ ] 🔒` — blocked by refactoring, with a link to the refactoring note
+
+### Test plan rules
+
+- Camila marks `[x]` as she implements each test.
+- Camila MUST NOT hand off to Diego while any `[ ]` (without lock) remains.
+- Diego executes all `[x]` items and skips `[ ] 🔒` items.
+
+## Diego — failure classification
+
+Diego classifies each failure into one of three categories:
+
+1. **Real bug** — Test is correct, production code has a problem → report to the dev.
+2. **Test issue** — Fake, config, or import problem in test code → delegate to Camila.
+3. **Environment issue** — Emulator not available, model not downloaded, etc. → ask the dev for context.
+
+## No autonomous agent calls
+
+Camila and Diego never call other agents (Gustavo, Helena, Thiago, Fernanda) on their own. When they find bugs, security issues, or untestable code, they **report to the dev** and the dev decides next steps.

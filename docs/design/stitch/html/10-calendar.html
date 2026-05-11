@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory Assistant - Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#454652",
+                        "secondary": "#4a626d",
+                        "on-secondary-container": "#506873",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2eff9",
+                        "tertiary-container": "#8f4700",
+                        "surface-variant": "#e3e1ea",
+                        "surface-container-high": "#e9e7f0",
+                        "surface-container-highest": "#e3e1ea",
+                        "secondary-container": "#cde6f4",
+                        "surface-bright": "#fbf8ff",
+                        "primary-fixed-dim": "#bac3ff",
+                        "on-tertiary-container": "#ffc7a2",
+                        "primary": "#24389c",
+                        "surface": "#fbf8ff",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "primary-fixed": "#dee0ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-container-low": "#f4f2fc",
+                        "inverse-surface": "#2f3037",
+                        "on-secondary-fixed": "#051e28",
+                        "tertiary": "#6c3400",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#757684",
+                        "outline-variant": "#c5c5d4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#cde6f4",
+                        "on-background": "#1a1b22",
+                        "on-tertiary-fixed": "#301400",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#4355b9",
+                        "inverse-primary": "#bac3ff",
+                        "primary-container": "#3f51b5",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-primary-fixed": "#00105c",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dbd9e2",
+                        "background": "#fbf8ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-primary-container": "#cacfff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#efedf6",
+                        "on-surface": "#1a1b22"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter-card": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "margin-page": "24px"
+                    },
+                    "fontFamily": {
+                        "body-secondary": ["Manrope"],
+                        "metadata": ["Manrope"],
+                        "body-main": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "display-memory": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "label-caps": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-secondary": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "metadata": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-main": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "h2": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-memory": ["24px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8F9FA; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased min-h-screen pb-[120px]">
+<!-- TopAppBar -->
+<header class="bg-[#F8F9FA]/80 backdrop-blur-lg dark:bg-slate-950/80 text-indigo-600 dark:text-indigo-400 font-manrope text-lg font-semibold tracking-tight docked full-width top-0 sticky z-50 border-none shadow-[0_4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Portrait of young woman with clear skin and natural makeup, neutral background, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4JJFoN8QKytSwqQ3-EhrJSpcftj53hoFdOfcJS6IAYU67_DVy4k5TkAfrzqZE7fPlNGDU1c9cfrlzOKZ8602r-PPreyU9JiDeyEKJ-_qMUuWBzTC8KLJ5KEOZDziBXDrR6SMkvBWB-W3kiivmmEUnC7GQcXGlnH51uP_2MSDrbf_5hSDWQX6Q-WRq1_CB_nkGcrNWLuiZ8BYAxglTTupJXClGH6HqtlOZpIsKSRROS1T9YjIpBvsL3tbKKwHChQ2k4XppT-MuDNlU"/>
+</div>
+<span class="text-indigo-700 dark:text-indigo-400 font-bold">Memory Assistant</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">settings</span>
+</button>
+</div>
+</header>
+<main class="px-margin-page py-stack-md flex flex-col gap-stack-lg max-w-2xl mx-auto">
+<!-- Calendar Section -->
+<section class="glass-panel rounded-2xl p-gutter-card flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<h2 class="font-h1 text-h1 text-on-surface">October 2023</h2>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Days of Week -->
+<div class="grid grid-cols-7 gap-1 text-center mb-2">
+<span class="font-label-caps text-label-caps text-outline">S</span>
+<span class="font-label-caps text-label-caps text-outline">M</span>
+<span class="font-label-caps text-label-caps text-outline">T</span>
+<span class="font-label-caps text-label-caps text-outline">W</span>
+<span class="font-label-caps text-label-caps text-outline">T</span>
+<span class="font-label-caps text-label-caps text-outline">F</span>
+<span class="font-label-caps text-label-caps text-outline">S</span>
+</div>
+<!-- Calendar Grid -->
+<div class="grid grid-cols-7 gap-y-4 gap-x-1 text-center font-body-secondary text-body-secondary">
+<!-- Empty slots for previous month -->
+<div class="text-outline-variant p-2">24</div>
+<div class="text-outline-variant p-2">25</div>
+<div class="text-outline-variant p-2">26</div>
+<div class="text-outline-variant p-2">27</div>
+<div class="text-outline-variant p-2">28</div>
+<div class="text-outline-variant p-2">29</div>
+<div class="text-outline-variant p-2">30</div>
+<!-- Current Month -->
+<div class="p-2 relative flex flex-col items-center">
+<span>1</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>2</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>3</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-orange-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>4</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>5</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>6</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>7</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>8</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>9</span>
+</div>
+<!-- Active Day -->
+<div class="p-2 relative flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-medium absolute top-1">10</div>
+<span class="opacity-0">10</span> <!-- Spacer -->
+<div class="flex gap-0.5 mt-3 relative z-10">
+<div class="w-1.5 h-1.5 rounded-full bg-purple-400"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-orange-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>11</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>12</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>13</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>14</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>15</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>16</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-purple-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>17</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>18</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>19</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>20</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>21</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-orange-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>22</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>23</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>24</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>25</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>26</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>27</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>28</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>29</span>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>30</span>
+<div class="flex gap-0.5 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+</div>
+</div>
+<div class="p-2 relative flex flex-col items-center">
+<span>31</span>
+</div>
+<!-- Next month -->
+<div class="text-outline-variant p-2">1</div>
+<div class="text-outline-variant p-2">2</div>
+<div class="text-outline-variant p-2">3</div>
+<div class="text-outline-variant p-2">4</div>
+</div>
+</section>
+<!-- Agenda Section -->
+<section class="flex flex-col gap-stack-md">
+<!-- Today -->
+<div class="flex flex-col gap-stack-sm">
+<h3 class="font-h2 text-h2 text-secondary px-2">Today, Oct 10</h3>
+<div class="glass-panel rounded-xl p-4 flex gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-purple-400"></div>
+<div class="flex flex-col gap-1 w-full pl-2">
+<span class="font-body-main text-body-main text-on-surface">Discussed new project architecture with Sarah</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-metadata text-metadata text-secondary">10:30 AM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-metadata text-metadata text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> Office</span>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-4 flex gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-orange-400"></div>
+<div class="flex flex-col gap-1 w-full pl-2">
+<span class="font-body-main text-body-main text-on-surface">Review quarterly financial goals</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-metadata text-metadata text-secondary">2:00 PM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-2 py-0.5 rounded-full bg-orange-400/10 text-orange-600 font-metadata text-metadata">Finance</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming -->
+<div class="flex flex-col gap-stack-sm mt-stack-md">
+<h3 class="font-h2 text-h2 text-secondary px-2">Tomorrow, Oct 11</h3>
+<div class="glass-panel rounded-xl p-4 flex gap-4 relative overflow-hidden opacity-80">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-blue-400"></div>
+<div class="flex flex-col gap-1 w-full pl-2">
+<span class="font-body-main text-body-main text-on-surface">Dentist appointment - Dr. Smith</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-metadata text-metadata text-secondary">9:00 AM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-2 py-0.5 rounded-full bg-blue-400/10 text-blue-600 font-metadata text-metadata">Health</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/70 backdrop-blur-xl dark:bg-slate-900/70 text-indigo-600 dark:text-indigo-400 font-manrope text-[10px] font-medium fixed bottom-0 left-0 right-0 rounded-t-[32px] h-[92px] border-t border-white/20 dark:border-slate-800/20 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 md:hidden">
+<button class="flex flex-col items-center gap-1 p-2 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="hidden">home</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+<span class="hidden">search</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 bg-indigo-600 text-white rounded-full w-14 h-14 -translate-y-6 shadow-lg shadow-indigo-500/40 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">add</span>
+<span class="hidden">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-indigo-600 dark:text-indigo-400 scale-110 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="hidden">calendar_today</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="hidden">auto_awesome</span>
+</button>
+</nav>
+</body></html>

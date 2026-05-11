@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory AI - Bulk Import</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dbd9e2",
+                        "on-tertiary-fixed": "#301400",
+                        "primary-container": "#3f51b5",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#bac3ff",
+                        "surface-container": "#efedf6",
+                        "on-tertiary-container": "#ffc7a2",
+                        "inverse-on-surface": "#f2eff9",
+                        "on-primary-fixed": "#00105c",
+                        "surface-container-high": "#e9e7f0",
+                        "tertiary": "#6c3400",
+                        "tertiary-container": "#8f4700",
+                        "on-secondary-container": "#506873",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-primary-container": "#cacfff",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#051e28",
+                        "background": "#fbf8ff",
+                        "surface-variant": "#e3e1ea",
+                        "surface-tint": "#4355b9",
+                        "primary-fixed": "#dee0ff",
+                        "on-background": "#1a1b22",
+                        "on-surface": "#1a1b22",
+                        "outline": "#757684",
+                        "surface-container-low": "#f4f2fc",
+                        "surface-container-highest": "#e3e1ea",
+                        "secondary": "#4a626d",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2f3037",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "secondary-fixed": "#cde6f4",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-surface-variant": "#454652",
+                        "surface-bright": "#fbf8ff",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bac3ff",
+                        "primary": "#24389c",
+                        "outline-variant": "#c5c5d4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface": "#fbf8ff",
+                        "secondary-container": "#cde6f4",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#713700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-card": "16px",
+                        "stack-md": "16px",
+                        "margin-page": "24px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-main": ["Manrope"],
+                        "metadata": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "display-memory": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "body-secondary": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-main": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "metadata": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-memory": ["24px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "h2": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-secondary": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed pb-32">
+<header class="flex justify-between items-center px-6 h-16 w-full z-50 docked w-full top-0 sticky bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-black/5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="close up portrait of a young professional woman smiling warmly with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAANA2YQcFM2WfgdmArX3F2yUCgbmgyIEU2MamLtykTpMAqr1HVECUD36DQe9jN1h3CF-Vdyouyap2dPvVTM5GpKwI-MD1ORJUp39FOVUjMDBcL80EpB-RDXabhKtWkuYgENJjQFepRTymV2IB8JU5PqH60II8EOYRNIkTCIzQBPMHUurNF3tun8XzMWLJ-oqT15Hrhks3ulQIpzn9O0yhG5_EaO8LFK7BwRFdFY4d6s9akFXxYxTih-41t0KtCUjf75UmyjgZctlLU"/>
+</div>
+<span class="text-xl font-bold text-indigo-600 dark:text-indigo-400 font-manrope font-semibold tracking-tight">Memory AI</span>
+</div>
+<button class="text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200 transition-all p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<main class="px-margin-page pt-stack-lg max-w-3xl mx-auto flex flex-col gap-stack-lg">
+<section class="flex flex-col gap-stack-sm">
+<h1 class="font-h1 text-h1 text-on-surface">Bulk Import</h1>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant">Dump your unorganized thoughts, meeting transcripts, or reading notes below. We'll extract and categorize them automatically.</p>
+<div class="mt-stack-md bg-surface-variant rounded-xl p-4 flex flex-col gap-3 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<textarea class="w-full min-h-[160px] bg-transparent border-none outline-none resize-none font-body-main text-body-main text-on-surface placeholder:text-outline p-0 focus:ring-0" placeholder="Paste your notes here...">Meeting with design team. 
+Discussed the new glassmorphism approach. Need to update Figma components by Tuesday.
+
+Remember to pick up almond milk on the way home.
+
+App Idea: A smart journal that automatically links related entries based on semantic meaning. Could use vector databases for this.</textarea>
+<div class="flex justify-between items-center pt-2 border-t border-outline-variant/30">
+<span class="font-metadata text-metadata text-outline">354 words</span>
+<button class="bg-primary text-on-primary hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-colors rounded-full px-6 py-2.5 flex items-center gap-2 font-label-caps text-label-caps active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                        Process with AI
+                    </button>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-stack-md pt-stack-md">
+<div class="flex justify-between items-end">
+<h2 class="font-h2 text-h2 text-on-surface">Found 8 notes</h2>
+<button class="font-metadata text-metadata text-primary hover:underline">Select all</button>
+</div>
+<div class="flex flex-col gap-3">
+<label class="bg-surface-container-low backdrop-blur-xl rounded-xl p-4 flex items-start gap-4 cursor-pointer hover:bg-surface-container transition-colors shadow-sm shadow-black/[0.02]">
+<div class="pt-1">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low" type="checkbox"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<p class="font-body-main text-body-main text-on-surface leading-snug">Meeting with design team. Discussed the new glassmorphism approach. Need to update Figma components by Tuesday.</p>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-secondary-container/50 text-on-secondary-container font-metadata text-metadata">
+<span class="material-symbols-outlined text-[14px]">work</span>
+                                Work
+                            </span>
+</div>
+</div>
+</label>
+<label class="bg-surface-container-low backdrop-blur-xl rounded-xl p-4 flex items-start gap-4 cursor-pointer hover:bg-surface-container transition-colors shadow-sm shadow-black/[0.02]">
+<div class="pt-1">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low" type="checkbox"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<p class="font-body-main text-body-main text-on-surface leading-snug">Remember to pick up almond milk on the way home.</p>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-tertiary-container/10 text-tertiary-container font-metadata text-metadata">
+<span class="material-symbols-outlined text-[14px]">person</span>
+                                Personal
+                            </span>
+</div>
+</div>
+</label>
+<label class="bg-surface-container-low backdrop-blur-xl rounded-xl p-4 flex items-start gap-4 cursor-pointer hover:bg-surface-container transition-colors shadow-sm shadow-black/[0.02]">
+<div class="pt-1">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-low" type="checkbox"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<p class="font-body-main text-body-main text-on-surface leading-snug">App Idea: A smart journal that automatically links related entries based on semantic meaning. Could use vector databases for this.</p>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-primary-container/10 text-primary font-metadata text-metadata">
+<span class="material-symbols-outlined text-[14px]">lightbulb</span>
+                                Idea
+                            </span>
+</div>
+</div>
+</label>
+</div>
+<div class="mt-stack-sm flex justify-end">
+<button class="bg-surface-tint text-on-primary hover:bg-primary transition-colors rounded-xl px-8 py-3.5 flex items-center justify-center gap-2 font-h2 text-h2 active:scale-95 shadow-md shadow-primary/20 w-full sm:w-auto">
+                    Import selected
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-t-[32px] h-24 border-t border-white/20 dark:border-slate-800/50 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] [&amp;&gt;*:nth-child(3)]:bg-indigo-600 [&amp;&gt;*:nth-child(3)]:text-white [&amp;&gt;*:nth-child(3)]:rounded-full [&amp;&gt;*:nth-child(3)]:w-16 [&amp;&gt;*:nth-child(3)]:h-16 [&amp;&gt;*:nth-child(3)]:-mt-12 [&amp;&gt;*:nth-child(3)]:shadow-lg [&amp;&gt;*:nth-child(3)]:shadow-indigo-500/40">
+<button class="flex flex-col items-center justify-center w-12 h-12 text-slate-400 dark:text-slate-500 hover:text-indigo-400 transition-colors hover:opacity-80 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 text-slate-400 dark:text-slate-500 hover:text-indigo-400 transition-colors hover:opacity-80 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-indigo-600 dark:text-indigo-400 scale-110 hover:opacity-80 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 text-slate-400 dark:text-slate-500 hover:text-indigo-400 transition-colors hover:opacity-80 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 text-slate-400 dark:text-slate-500 hover:text-indigo-400 transition-colors hover:opacity-80 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">smart_toy</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,23 @@
+---
+description: "Routes test-related requests to the Tech Lead automatically."
+alwaysApply: true
+---
+
+# Test routing
+
+When the user asks to **create**, **implement**, **run**, **execute**, or **update** tests — or mentions test-related terms like "unit test", "integration test", "test suite", or agent names **Camila** / **Diego** — you MUST follow one of the two procedures below.
+
+## When the user asks to RUN or EXECUTE tests
+
+1. **Read** `.cursor/techlead.md` in full.
+2. **Read** `.cursor/agents/diego.md` in full.
+3. **Read** `.cursor/rules/test-agents-guidelines.mdc`.
+4. **Follow Diego's instructions exactly** — confirm which tests to run, execute the tests, interpret results, and report.
+5. **NEVER run `./gradlew test` or `./gradlew connectedAndroidTest` yourself.** Only Diego executes tests. This applies even if the request seems simple or trivial.
+
+## When the user asks to CREATE or IMPLEMENT tests
+
+1. **Read** `.cursor/techlead.md` in full.
+2. **Follow the "Creating new tests" workflow** defined in `techlead.md` (check index → analyze branch → Gustavo if large → Camila → Diego).
+3. **Read the agent definition** (`.cursor/agents/camila.md`, `.cursor/agents/diego.md`) before acting as each agent.
+4. **NEVER write test code yourself.** Only Camila creates tests.

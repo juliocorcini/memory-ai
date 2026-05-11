@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory AI - First Launch Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#757684",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#8f4700",
+                    "primary-container": "#3f51b5",
+                    "surface-variant": "#e3e1ea",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00105c",
+                    "inverse-primary": "#bac3ff",
+                    "error-container": "#ffdad6",
+                    "background": "#fbf8ff",
+                    "on-surface-variant": "#454652",
+                    "surface-container-highest": "#e3e1ea",
+                    "surface-dim": "#dbd9e2",
+                    "inverse-surface": "#2f3037",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1a1b22",
+                    "on-background": "#1a1b22",
+                    "primary-fixed": "#dee0ff",
+                    "on-secondary-fixed": "#051e28",
+                    "on-tertiary-container": "#ffc7a2",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "secondary-container": "#cde6f4",
+                    "surface": "#fbf8ff",
+                    "primary": "#24389c",
+                    "tertiary": "#6c3400",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb784",
+                    "tertiary-fixed": "#ffdcc6",
+                    "surface-container": "#efedf6",
+                    "inverse-on-surface": "#f2eff9",
+                    "on-primary-fixed-variant": "#293ca0",
+                    "on-secondary-container": "#506873",
+                    "secondary-fixed": "#cde6f4",
+                    "surface-container-low": "#f4f2fc",
+                    "surface-container-high": "#e9e7f0",
+                    "primary-fixed-dim": "#bac3ff",
+                    "on-tertiary-fixed": "#301400",
+                    "secondary": "#4a626d",
+                    "outline-variant": "#c5c5d4",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#4355b9",
+                    "on-primary-container": "#cacfff",
+                    "surface-bright": "#fbf8ff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "gutter-card": "16px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "stack-md": "16px",
+                    "margin-page": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": [
+                            "Manrope"
+                    ],
+                    "metadata": [
+                            "Manrope"
+                    ],
+                    "h2": [
+                            "Manrope"
+                    ],
+                    "display-memory": [
+                            "Manrope"
+                    ],
+                    "body-secondary": [
+                            "Manrope"
+                    ],
+                    "body-main": [
+                            "Manrope"
+                    ],
+                    "h1": [
+                            "Manrope"
+                    ]
+            },
+            "fontSize": {
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "metadata": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "h2": [
+                            "17px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-memory": [
+                            "24px",
+                            {
+                                    "lineHeight": "34px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-secondary": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-main": [
+                            "16px",
+                            {
+                                    "lineHeight": "26px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "h1": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Prevent scroll bounce on setup screen for a solid feel */
+        body { overscroll-behavior-y: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col relative overflow-hidden font-body-main selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Ambient Background Depth Layers -->
+<div class="fixed top-[-15%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-primary-fixed/40 mix-blend-multiply filter blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-secondary-fixed/30 mix-blend-multiply filter blur-[120px] pointer-events-none"></div>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col justify-center px-margin-page py-stack-lg relative z-10 w-full max-w-lg mx-auto min-h-screen">
+<!-- Top Section: Branding & Progress -->
+<div class="flex flex-col flex-1 justify-center mt-8">
+<!-- Brand Identity -->
+<div class="flex flex-col items-center text-center gap-stack-sm mb-[64px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-lowest shadow-[0_4px_20px_rgb(0,0,0,0.06)] flex items-center justify-center mb-unit">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h1 class="font-display-memory text-display-memory text-on-background tracking-tight">Memory AI</h1>
+</div>
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-unit mb-[48px] w-full px-2">
+<div class="flex justify-between items-end mb-1">
+<h2 class="font-h1 text-h1 text-on-background">Downloading your AI brain...</h2>
+</div>
+<!-- The Thin Elegant Progress Bar -->
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden shadow-inner">
+<div class="h-full bg-primary rounded-full relative" style="width: 62%;">
+<!-- Optional: Subtle shimmer effect on the fill -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent w-full h-full animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<p class="font-body-secondary text-body-secondary text-on-surface-variant">Optimizing neural pathways...</p>
+<span class="font-metadata text-metadata text-primary font-bold">62%</span>
+</div>
+</div>
+<!-- Privacy & Benefits: Glassmorphic Panel -->
+<div class="bg-surface-container-lowest/70 backdrop-blur-xl rounded-2xl p-stack-md flex flex-col gap-stack-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/60">
+<!-- Benefit 1 -->
+<div class="flex items-start gap-4">
+<div class="mt-0.5 w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">memory</span>
+</div>
+<div>
+<h3 class="font-h2 text-h2 text-on-background mb-0.5">Processes on device</h3>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant leading-snug">Your AI intelligence runs entirely on your phone's hardware. No lag, no waiting.</p>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-[1px] w-full bg-surface-variant/50 ml-12"></div>
+<!-- Benefit 2 -->
+<div class="flex items-start gap-4">
+<div class="mt-0.5 w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">wifi_off</span>
+</div>
+<div>
+<h3 class="font-h2 text-h2 text-on-background mb-0.5">Works offline</h3>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant leading-snug">Capture thoughts and query your memories anywhere, even completely disconnected.</p>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-[1px] w-full bg-surface-variant/50 ml-12"></div>
+<!-- Benefit 3 -->
+<div class="flex items-start gap-4">
+<div class="mt-0.5 w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">lock</span>
+</div>
+<div>
+<h3 class="font-h2 text-h2 text-on-background mb-0.5">Memories stay private</h3>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant leading-snug">Your data never touches a cloud server. Total privacy by structural design.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Area (Bottom Pinned relative to content) -->
+<div class="mt-auto pt-stack-lg pb-10 w-full">
+<button class="w-full bg-primary text-on-primary font-h1 text-h1 py-[18px] rounded-full shadow-[0_8px_20px_rgba(36,56,156,0.25)] hover:bg-on-primary-fixed-variant transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-3">
+<span>Start using now</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<p class="text-center font-metadata text-metadata text-on-surface-variant mt-stack-sm opacity-70">
+                Setup will continue in the background
+            </p>
+</div>
+</main>
+<style>
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</body></html>

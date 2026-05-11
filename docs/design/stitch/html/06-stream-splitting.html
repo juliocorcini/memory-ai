@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stream Splitting Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#8f4700",
+                      "on-secondary-container": "#506873",
+                      "on-error-container": "#93000a",
+                      "background": "#fbf8ff",
+                      "on-primary-fixed-variant": "#293ca0",
+                      "on-primary-fixed": "#00105c",
+                      "secondary-container": "#cde6f4",
+                      "on-surface": "#1a1b22",
+                      "on-background": "#1a1b22",
+                      "secondary": "#4a626d",
+                      "on-surface-variant": "#454652",
+                      "tertiary-fixed": "#ffdcc6",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#fbf8ff",
+                      "secondary-fixed": "#cde6f4",
+                      "primary-fixed": "#dee0ff",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-container": "#ffc7a2",
+                      "surface-tint": "#4355b9",
+                      "surface-container": "#efedf6",
+                      "outline": "#757684",
+                      "inverse-primary": "#bac3ff",
+                      "primary-fixed-dim": "#bac3ff",
+                      "on-primary-container": "#cacfff",
+                      "inverse-on-surface": "#f2eff9",
+                      "inverse-surface": "#2f3037",
+                      "outline-variant": "#c5c5d4",
+                      "surface-container-low": "#f4f2fc",
+                      "on-secondary-fixed-variant": "#334a55",
+                      "surface-container-high": "#e9e7f0",
+                      "primary-container": "#3f51b5",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#dbd9e2",
+                      "on-secondary-fixed": "#051e28",
+                      "surface-variant": "#e3e1ea",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "surface": "#fbf8ff",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e3e1ea",
+                      "tertiary": "#6c3400",
+                      "secondary-fixed-dim": "#b1cad7",
+                      "on-tertiary-fixed": "#301400",
+                      "primary": "#24389c",
+                      "on-tertiary-fixed-variant": "#713700"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-page": "24px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "gutter-card": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "h2": [
+                              "Manrope"
+                      ],
+                      "h1": [
+                              "Manrope"
+                      ],
+                      "metadata": [
+                              "Manrope"
+                      ],
+                      "display-memory": [
+                              "Manrope"
+                      ],
+                      "label-caps": [
+                              "Manrope"
+                      ],
+                      "body-main": [
+                              "Manrope"
+                      ],
+                      "body-secondary": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "h2": [
+                              "17px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h1": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "metadata": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-memory": [
+                              "24px",
+                              {
+                                      "lineHeight": "34px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-main": [
+                              "16px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-secondary": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .category-shopping { border-left-color: #3b82f6; } /* Blue */
+        .category-task { border-left-color: #f59e0b; }     /* Amber */
+        .category-event { border-left-color: #ec4899; }    /* Pink */
+        
+        .chip-shopping { background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .chip-task { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .chip-event { background-color: rgba(236, 72, 153, 0.1); color: #ec4899; }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-main antialiased min-h-screen flex flex-col pb-[140px]">
+<!-- TopAppBar Header (Contextual/Transactional - Close logic) -->
+<header class="flex justify-between items-center px-6 py-4 w-full sticky top-0 z-50 bg-[#F8F9FA]/80 backdrop-blur-xl dark:bg-slate-900/80 border-none shadow-none">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity p-2 -ml-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="font-h1 text-h1 text-center flex-1">Review Split</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<main class="flex-1 px-margin-page mt-stack-md flex flex-col gap-stack-lg max-w-2xl mx-auto w-full">
+<!-- Context Header -->
+<section class="text-center">
+<div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container mb-4 shadow-sm">
+<span class="material-symbols-outlined text-2xl" data-icon="splitscreen">splitscreen</span>
+</div>
+<h2 class="font-display-memory text-display-memory text-on-surface mb-2">I created 4 memories from your recording</h2>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant">Review and edit these items before saving.</p>
+</section>
+<!-- Bento Grid of Glassmorphic Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Card 1: Shopping -->
+<article class="glass-card rounded-xl p-gutter-card flex flex-col gap-stack-sm relative overflow-hidden border-l-[3px] category-shopping group transition-transform hover:-translate-y-1 hover:shadow-md">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps chip-shopping px-2 py-1 rounded-md uppercase tracking-wider inline-block">Shopping</span>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Merge">
+<span class="material-symbols-outlined text-[18px]" data-icon="merge">merge</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<p class="font-h2 text-h2 text-on-surface line-clamp-3 flex-grow">Buy milk</p>
+<div class="mt-auto pt-2 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="schedule">schedule</span>
+<span class="font-metadata text-metadata">Just now</span>
+</div>
+</article>
+<!-- Card 2: Task -->
+<article class="glass-card rounded-xl p-gutter-card flex flex-col gap-stack-sm relative overflow-hidden border-l-[3px] category-task group transition-transform hover:-translate-y-1 hover:shadow-md">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps chip-task px-2 py-1 rounded-md uppercase tracking-wider inline-block">Task</span>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity md:opacity-100">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Merge">
+<span class="material-symbols-outlined text-[18px]" data-icon="merge">merge</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<p class="font-h2 text-h2 text-on-surface line-clamp-3 flex-grow">Call dentist tomorrow</p>
+<div class="mt-auto pt-2 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="event">event</span>
+<span class="font-metadata text-metadata">Tomorrow</span>
+</div>
+</article>
+<!-- Card 3: Event -->
+<article class="glass-card rounded-xl p-gutter-card flex flex-col gap-stack-sm relative overflow-hidden border-l-[3px] category-event group transition-transform hover:-translate-y-1 hover:shadow-md">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps chip-event px-2 py-1 rounded-md uppercase tracking-wider inline-block">Event</span>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Merge">
+<span class="material-symbols-outlined text-[18px]" data-icon="merge">merge</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<p class="font-h2 text-h2 text-on-surface line-clamp-3 flex-grow">Ana's birthday next week</p>
+<div class="mt-auto pt-2 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="event">event</span>
+<span class="font-metadata text-metadata">Next Week</span>
+</div>
+</article>
+<!-- Card 4: Task -->
+<article class="glass-card rounded-xl p-gutter-card flex flex-col gap-stack-sm relative overflow-hidden border-l-[3px] category-task group transition-transform hover:-translate-y-1 hover:shadow-md">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps chip-task px-2 py-1 rounded-md uppercase tracking-wider inline-block">Task</span>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Merge">
+<span class="material-symbols-outlined text-[18px]" data-icon="merge">merge</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full bg-surface-variant/50 hover:bg-surface-variant" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<p class="font-h2 text-h2 text-on-surface line-clamp-3 flex-grow">Car inspection in July</p>
+<div class="mt-auto pt-2 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="calendar_month">calendar_month</span>
+<span class="font-metadata text-metadata">July</span>
+</div>
+</article>
+</section>
+</main>
+<!-- Floating Action Area (Level 2 Elevation) -->
+<div class="fixed bottom-0 left-0 right-0 p-margin-page bg-gradient-to-t from-background via-background/90 to-transparent z-40 flex justify-center">
+<button class="bg-primary text-on-primary font-h2 text-h2 py-4 px-8 rounded-full shadow-[0_8px_32px_rgba(63,81,181,0.25)] hover:opacity-90 transition-opacity w-full max-w-sm flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+            Accept All
+        </button>
+</div>
+</body></html>

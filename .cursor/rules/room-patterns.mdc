@@ -1,0 +1,34 @@
+---
+description: Memory AI — Room, SQL, and migration rules
+globs: "**/database/**/*.kt,**/*Dao*.kt,**/*Entity*.kt,**/*Database*.kt"
+alwaysApply: false
+---
+# Memory AI — Room & Database Patterns
+
+## Authority
+- **Schema of record:** `docs/spec/DATABASE.md` (15 tables, FTS5, keys).
+- Every column name change must be reflected in mappers, `CLASS-DIAGRAM.md` cross-refs, and **Migration** steps.
+
+## Entities
+- Use `@Entity`, `@PrimaryKey`, `@ColumnInfo` with **explicit** names for everything that appears in raw SQL or migrations.
+- **Foreign keys** where `DATABASE.md` defines relationships; `onDelete` / `onUpdate` as specified—do not invent cascade that could wipe user memories without product sign-off.
+- **Indices** for every query path listed in the spec (e.g. `memory_id`, `captured_at`, `category`).
+
+## DAOs
+- **Suspend** functions for one-shot queries; `Flow` for observable data.
+- Expose only the projections screens need; avoid `SELECT *` in hot paths if heavy BLOBs exist.
+- Type converters: **centralized** in `AppDatabase` `@TypeConverters` (enums, lists, instant wrappers).
+
+## Migrations
+- For each version bump, add `Migration(n, n+1) {` with explicit `ALTER` / rebuild steps; test migrations on a **copy** of an in-memory database filled with sample rows.
+- **Never** ship destructive migration in **release**; `fallbackToDestructiveMigration` is **debug-only** if used at all.
+
+## FTS5
+- Follow `DATABASE.md` for virtual table and sync triggers; after inserts/updates, ensure FTS is consistent (or use `@Transaction` where bulk ops require it).
+
+## Testing
+- `androidTest` or JVM with Room **in-memory** for DAOs; use representative data (including Unicode and long bodies) to catch collation issues.
+
+## What Not to Do
+- **No** raw `SQLiteDatabase` in feature code; only through Room or a thin test helper.
+- **No** ad-hoc string concatenation for user-provided text in raw queries—**always** bind args.

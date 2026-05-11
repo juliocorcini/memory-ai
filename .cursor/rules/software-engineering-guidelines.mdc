@@ -1,0 +1,374 @@
+---
+alwaysApply: true
+---
+# Software Engineering Guidelines
+
+## 1. Core Principles
+
+These principles guide all decisions. When in doubt, follow them in order.
+
+1. Consistency over preference  
+2. Simplicity over cleverness  
+3. Reuse over duplication (when it does not introduce unnecessary complexity)  
+4. Data-driven over conditional logic  
+5. Clear structure over speed  
+
+---
+
+## 2. Architecture & Structure
+
+### 2.1 Separation of Responsibilities
+
+- Business logic must not be mixed with infrastructure (DB, API, UI)
+- Always isolate logic into dedicated functions, methods, or classes
+- Avoid placing decision logic in controllers or transport layers
+
+---
+
+### 2.2 Orchestration Pattern
+
+- Use **orchestrators** to coordinate smaller functions and methods
+- Orchestrators should:
+  - Call smaller, focused units
+  - Not contain heavy logic themselves
+- It is acceptable to have orchestrators calling other orchestrators
+
+---
+
+### 2.3 Avoid Tight Coupling
+
+- Avoid creating unnecessary dependencies between modules
+- Prefer composition over direct dependency
+- If a dependency is required, isolate it through an adapter
+
+---
+
+### 2.4 Sub-Orchestrators (Reusable Flows)
+
+- When multiple orchestrators reuse the same sequence of functions or methods:
+  - evaluate grouping them into a **sub-orchestrator**
+
+Example:
+
+- Orchestrator A → Function 1, Function 2, Function 3  
+- Orchestrator B → Function 1, Function 2, Function 4  
+
+→ Create:
+
+- Sub-Orchestrator X → Function 1, Function 2  
+
+Then:
+
+- Orchestrator A → Sub-Orchestrator X + Function 3  
+- Orchestrator B → Sub-Orchestrator X + Function 4  
+
+---
+
+### 2.4.1 When to Create a Sub-Orchestrator
+
+- When the sequence represents a **meaningful step or responsibility**
+- When the same flow is reused across multiple orchestrators
+- When grouping improves readability and maintainability
+
+---
+
+### 2.4.2 When NOT to Create One
+
+- Do not create sub-orchestrators for trivial or one-off reuse
+- Avoid over-abstraction when the grouped logic has no clear meaning
+- Prefer direct function calls if grouping does not add clarity
+
+---
+
+### 2.4.3 Design Rule
+
+- Sub-orchestrators must:
+  - represent a clear responsibility
+  - not become overly complex
+  - remain composable within larger orchestrators
+
+---
+
+### 2.5 Data Fetching & Execution Strategy
+
+- Always prioritize executing database logic in a **single call**
+  - Prefer one DAO `@Transaction` method or a single query with JOINs
+  - Avoid multiple sequential database calls when one can solve the problem
+
+---
+
+### 2.5.1 When Single Call Is Not Possible
+
+- If multiple independent database or I/O calls are required:
+  - execute them **concurrently**, not sequentially
+
+- Use:
+  - `coroutineScope { async { ... } }` or equivalent Kotlin coroutine parallelism
+
+Example:
+
+- Avoid:
+  - val a = repoA.fetch()
+  - val b = repoB.fetch()
+
+- Prefer:
+  - coroutineScope { val a = async { repoA.fetch() }; val b = async { repoB.fetch() }; ... }
+
+---
+
+### 2.5.2 Design Rule
+
+- Never execute independent operations sequentially without reason
+- Always evaluate:
+  - can this be solved in one DAO query or @Transaction?
+  - if not, can this be executed in parallel via coroutines?
+
+---
+
+### 2.5.3 Performance Priority
+
+- Performance takes priority over strict layering or reuse
+- Reducing round trips and execution time is a key design goal
+
+---
+
+## 3. Coding Guidelines
+
+### 3.1 Reuse First
+
+- Before creating new code, always check if similar logic already exists
+
+- If duplication is found:
+  - Evaluate the complexity and impact of reusing or abstracting the logic
+  - If reuse introduces additional complexity or affects multiple areas:
+    - Explain the trade-offs clearly
+    - Ask for confirmation before proceeding
+
+- Prefer reuse when it keeps the system simple and consistent
+- Avoid forcing reuse if it introduces unnecessary complexity
+
+---
+
+### 3.2 Function & Method Design
+
+- Functions and methods must be:
+  - Small
+  - Focused on a single responsibility
+- Avoid long functions or methods
+- Prefer composition of small units over large ones
+
+---
+
+### 3.3 Inputs & Outputs
+
+- Keep inputs and outputs minimal and explicit
+- Do not add unnecessary arguments
+- Avoid optional arguments when possible
+  - Prefer extending interfaces instead
+
+---
+
+### 3.4 Variables & Mutations
+
+- Always declare variables before mutating them
+- Avoid inline mutations that make debugging difficult
+
+---
+
+### 3.5 Data-Driven Approach
+
+- Avoid conditionals controlling business logic when possible
+- Prefer:
+  - Data structures
+  - Mappings
+  - Polymorphism (via classes or objects)
+
+Examples:
+- Object maps instead of switch/if chains
+- Strategy pattern instead of condition branching
+
+---
+
+### 3.6 Abstraction Discipline
+
+- If a use case calls an abstract function:
+  - Encapsulate that call in a dedicated function or method
+- Do not expose raw abstractions directly in business logic
+
+---
+
+## 4. Database Guidelines
+
+### 4.1 Access Rules
+
+- Never use raw SQL queries directly in ViewModels or UI code
+- All database access must go through **Room DAOs** exposed via **repositories**
+
+---
+
+### 4.2 Query Efficiency & Performance
+
+- Always prioritize performance over splitting logic into multiple calls
+- Prefer:
+  - A single DAO query with appropriate JOINs or `@Transaction` blocks
+- Avoid:
+  - Multiple sequential database calls when one query can solve the problem
+
+---
+
+### 4.3 Repository Layer
+
+- Always access the database through a **repository layer**
+- Provide:
+  - Real repository (production, backed by Room DAOs)
+  - Fake repository (for testing)
+
+---
+
+### 4.4 Data Responsibility
+
+- Do not spread business rules across DAO queries and application code
+- Keep logic centralized and predictable in use cases or repositories
+
+---
+
+## 5. Code Hygiene
+
+### 5.1 Cleanup
+
+- When removing or changing code:
+  - Remove unused requests
+  - Clean unused variables
+  - Keep memory usage clean
+
+---
+
+### 5.2 Versioning
+
+- Bump version numbers when meaningful changes are made
+- Keep track of structural or behavioral changes
+
+---
+
+## 6. What We Avoid
+
+- Large functions or methods
+- Repeated code
+- Optional arguments (when avoidable)
+- Business logic in the wrong layer
+- Direct database access without abstraction
+- Creating new patterns without necessity
+- Overuse of conditionals for business logic
+
+---
+
+## 7. Decision & Communication Rules
+
+These rules apply to both developers and AI agents.
+
+### 7.1 No Assumptions
+
+- If the scope is unclear:
+  - Always ask before proceeding
+  - Never make assumptions
+
+---
+
+### 7.2 High-Impact Changes Require Confirmation
+
+Before proceeding, **stop and ask** if the change may:
+
+- Introduce new abstractions or shared logic  
+- Affect multiple parts of the system  
+- Change existing structure or patterns  
+- Introduce new dependencies  
+
+Explain the trade-offs clearly before proceeding.
+
+---
+
+### 7.3 Scope Control
+
+- Only implement what is requested
+- Do not expand scope beyond the task
+
+---
+
+### 7.4 Consistency First
+
+- Prefer extending existing structures over creating new ones
+- Maintain alignment with the existing codebase
+
+---
+
+## 8. Paradigm & Design Approach
+
+### 8.1 Default Behavior
+
+- Follow the existing paradigm and patterns used in the codebase
+- Do not introduce new paradigms by default
+
+---
+
+### 8.2 Context-Based Paradigm Selection
+
+- When implementing a solution:
+  - Consider the most appropriate paradigm based on the problem
+    (e.g., OOP, data-driven, functional approach)
+
+- Prefer:
+  - Simple and clear solutions over theoretical purity
+
+---
+
+### 8.3 Introducing or Changing Paradigms
+
+Before applying a different paradigm or design approach:
+
+- Explain:
+  - Why the current approach is not ideal
+  - What the proposed paradigm improves
+  - The impact on the system (complexity, consistency, maintenance)
+
+- Ask for confirmation before proceeding
+
+---
+
+### 8.4 Consistency Rule
+
+- Avoid mixing paradigms within the same scope without clear justification
+- Maintain consistency within each module or feature
+
+---
+
+## 9. Execution, Diffs, and Verification (AI-assisted work)
+
+These rules complement §7 (especially §7.1–§7.3): they focus on **how** work is framed and how **diffs** stay reviewable. They bias toward caution and small changes; on trivial tasks, use judgment.
+
+### 9.1 Disambiguation before implementation
+
+- When more than one reasonable reading of the request exists, **name the options** and the implications—do not pick silently.
+- For non-trivial work, state **explicit assumptions**; if an assumption could change behavior or scope, confirm it before coding.
+- If a materially simpler approach exists, **say so** (and whether you are taking it or not, and why).
+
+### 9.2 Surgical edits and change hygiene
+
+- Prefer diffs where **each changed line traces to the task** (narrow touch surface, not only “fewer features”—see §7.3).
+- Do not refactor, reformat, or “improve” **adjacent** code, comments, or style unless required to complete the task.
+- **Match existing local style** even when it differs from your default.
+- Remove imports, variables, or helpers that **your change** made unused; do not treat unrelated **pre-existing** dead code or style debt as in scope unless the task says so (you may note it separately).
+
+### 9.3 Minimal new surface area (with §3.1)
+
+- §3.1 still applies: look for existing logic before adding new code.
+- **Counterweight:** avoid new shared modules, extra configurability, or generalized APIs for a **one-off** unless the task requires it or §7.2 confirmation covers the broader shape.
+
+### 9.4 Goal-driven verification
+
+- Where useful, phrase work as **checkable outcomes** (e.g. reproduction → fix → same check passes; acceptance bullets in the task → explicit pass/fail).
+- For multi-step work, a short plan with a **verify** note per step reduces rework and hidden interpretation drift.
+- Do not add behavior, tests, or error handling for scenarios the task does not reasonably imply (see §7.3).
+
+### 9.5 Non-negotiables
+
+- Nothing in §9 overrides **§4 Database Guidelines** or other architecture rules here: smallest change still means **correct** layering and persistence.

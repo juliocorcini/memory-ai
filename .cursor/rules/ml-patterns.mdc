@@ -1,0 +1,39 @@
+---
+description: Memory AI — on-device LLM, audio capture limits, and inference safety
+globs: "**/ai/**/*.kt,**/ml/**/*.kt,**/*Gemma*.kt,**/*Llm*.kt,**/*Interpreter*.kt,**/work/**/*.kt"
+alwaysApply: false
+---
+# Memory AI — ML & On-Device AI Patterns
+
+## Stack
+- **Gemma 4 (E2B)** via **LiteRT-LM** (or the exact artifact pinned in `ARCHITECTURE.md` / `gradle` catalog). All structured outputs use **function calling** with schemas in `docs/spec/AI-CONTRACT.md` and `AI-PIPELINE.md`.
+- **Whisper.cpp** (base **Q8_0**, JNI) for **>30s** and **meeting** transcription; **~78MB** on disk, **~190MB** RAM during STT; **not** concurrent with Gemma in the same process—**serialize** jobs.
+
+## Threading
+- **Never** run `Interpreter` / session inference on the **main** thread.
+- Use **WorkManager** or a dedicated `CoroutineScope` with `Default` / custom pool for CPU-bound work; `withContext` into inference boundaries.
+
+## Audio & Chunks
+- **Standard capture:** design UX and buffer limits for **~30 seconds** max per "single shot" memory utterance. Enforce in the recorder: stop, warn, or auto-finalize as defined in `PRODUCT-SPEC` / `F01`.
+- **Long audio (>30s, up to 10 min):** **Whisper.cpp** batch STT → pass **text** to Gemma. No raw long audio to Gemma 4.
+- **Long meetings:** **Whisper.cpp** in **5-min chunks** + **sliding window** (30s / 5s) for live partials; `analyze_meeting` per `AI-CONTRACT.md`—chunks are text-first for long sessions.
+
+## JSON & Contracts
+- Validate LLM output with a **strict** parse → map to domain; if invalid, run the **documented** repair path (e.g. bracket balance, schema key checks)—**not** open-ended regex "fix everything."
+- Golden tests: compare normalized outputs to `docs/spec/TEST-FIXTURES.md` with tolerances (e.g. `category_confidence` within δ) as the test suite defines.
+
+## Memory & Battery
+- Load model **once** per process / worker run where possible; release in `finally`.
+- Batch embeddings if the spec adds batch APIs; avoid N× load for N short strings on cold start.
+
+## Privacy
+- **No** logging of full memory text in **release**; debug logs guard with `BuildConfig.DEBUG`.
+- Optional cloud features (if any future phase) are **opt-in** and not assumed here.
+
+## What Not to Do
+- **No** sending raw audio to a cloud LLM for core Memory AI V1 (unless an explicit, separate feature flag and spec exist).
+- **No** silent truncation of user audio without UI feedback.
+- **No** heuristics that duplicate language understanding the model is responsible for (see project rule: no regex for NLP).
+
+## Failure
+- If inference fails: persist raw capture, mark `ProcessingStatus` failed, and surface a **non-destructive** retry in UI (`USE-CASES.md` / error flows).

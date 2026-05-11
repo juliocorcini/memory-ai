@@ -1,0 +1,32 @@
+---
+description: Memory AI — Jetpack Compose UI patterns and state conventions
+globs: "**/ui/**/*.kt,**/presentation/**/*.kt,**/*Screen*.kt,**/*ViewModel*.kt"
+alwaysApply: false
+---
+# Memory AI — Compose Patterns
+
+## State Contract
+- Every screen has a `UiState` (sealed or data class) exposed as `StateFlow` / `State` from a **single** `ViewModel`.
+- One-time events: `Channel` + `LaunchedEffect` or `SharedFlow` with `event` / `sideEffect` naming—**never** encode navigation as persistent `UiState` fields that survive rotation incorrectly.
+
+## Composition
+- **Stateless** composables: pass data and lambdas; keep files under **~200** lines when possible; split into `*Content` and `*Screen`.
+- Theming: follow the **Stitch design system** — see `docs/design/stitch/DESIGN-EXTRACTION.md` for exact color tokens, typography, and spacing. When implementing a screen, **always** cross-reference the matching Stitch HTML and the DESIGN-EXTRACTION.
+- Elevation: avoid stacked shadows that fight **Memory Card** spec; one surface level for cards.
+
+## Performance
+- Avoid `listState.scrollToItem` in tight loops; prefer keys and stable IDs from domain models.
+- Images: `Coil` (or the stack chosen in `ARCHITECTURE.md`) with size constraints; do not load full-resolution mic thumbnails into lists.
+- Heavy lists: `LazyColumn` with `key` and `contentType`; avoid `Modifier.weight` misuse in scrollables.
+
+## Accessibility
+- **Touch targets** ≥ 48dp for primary actions; content descriptions for icon-only.
+- `remember` a11y services state only when it changes behavior, not to hide content from TalkBack.
+
+## Previews
+- Use `@Preview` for light and dark, and a **small** and **font-scaled** variant for critical components (`MemoryCard`, `CategoryBadge`).
+
+## What Not to Do
+- **No** business logic in composables (only mapping display models).
+- **No** `runBlocking` or direct DAO calls from Composables.
+- **No** hardcoded user strings—`stringResource` / `plurals` only for visible copy.

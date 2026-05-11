@@ -1,0 +1,55 @@
+---
+description: "Render Mermaid under `.cursor/docs/diagrams` to PNG via mermaid-cli (Docker or npx): paths, config JSON, viewport flags, .mmd vs multi-fence .md outputs."
+globs: .cursor/docs/diagrams/**
+alwaysApply: false
+---
+
+# Diagrams — Mermaid CLI export
+
+Run from **repo root**. Input under **`.cursor/docs/diagrams/raw/`**; output under **`exported/`**.
+
+## Config file
+
+Always pass **`-c /data/.cursor/docs/diagrams/mermaid-config.json`** (Docker) or **`-c .cursor/docs/diagrams/mermaid-config.json`** (npx). This sets padding, fontSize, and spacing for readable diagrams.
+
+## `.mmd` (single chart → one PNG)
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" minlag/mermaid-cli:latest \
+  -i /data/.cursor/docs/diagrams/raw/YYYY-MM-DD-{type}-nome.mmd \
+  -o /data/.cursor/docs/diagrams/exported/YYYY-MM-DD-{type}-nome.png \
+  -c /data/.cursor/docs/diagrams/mermaid-config.json \
+  -b white -s 2 -w 4200 -H 8000
+```
+
+Where `{type}` is **`molecular`** (Isabela), **`class`** (Matheus), **`schema`** (Renata — ER), or **`pg-schema`** (Renata — Postgres/Supabase ER).
+
+- Produces **exactly** **`exported/… .png`** (no `-1` suffix).
+- If clipped, increase **`-H`** / **`-w`** or **`-s`**.
+- Use-case + activity diagrams (Isabela) are vertical — prefer **`-H 8000`** or higher for many Quadros.
+- Class diagrams (Matheus) tend to be wider — start with **`-w 4200 -H 3000`**.
+- Database diagrams (Renata): **`schema-`** (`erDiagram`) — Renata decides **`-w`** and **`-H`** per diagram. Start with **`-w 4200 -H 3000`** for ER. Increase if clipped.
+
+## `.md` with N fenced ` ```mermaid ` blocks
+
+Same **`-o exported/plan.png`** base path → **`plan-1.png`** … **`plan-N.png`**. Use **only** when **separate** images are required.
+
+## `npx` (when local Chromium works)
+
+```bash
+npx -y @mermaid-js/mermaid-cli@latest \
+  -i .cursor/docs/diagrams/raw/YYYY-MM-DD-{type}-nome.mmd \
+  -o .cursor/docs/diagrams/exported/YYYY-MM-DD-{type}-nome.png \
+  -c .cursor/docs/diagrams/mermaid-config.json \
+  -b white -s 2 -w 4200 -H 8000
+```
+
+## Fallback
+
+If **`npx`** fails (e.g. missing `libnss3`, WSL), use **Docker** above.
+
+## Related rules
+
+- Molecular architecture notation → **`diagrams-mermaid-syntax.mdc`** (Isabela)
+- Class diagram notation → **`diagrams-class-syntax.mdc`** (Matheus)
+- Database diagram notation → **`diagrams-database-syntax.mdc`** (Renata)

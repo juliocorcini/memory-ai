@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports - Memory Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#454652",
+                        "secondary": "#4a626d",
+                        "on-secondary-container": "#506873",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2eff9",
+                        "tertiary-container": "#8f4700",
+                        "surface-variant": "#e3e1ea",
+                        "surface-container-high": "#e9e7f0",
+                        "surface-container-highest": "#e3e1ea",
+                        "secondary-container": "#cde6f4",
+                        "surface-bright": "#fbf8ff",
+                        "primary-fixed-dim": "#bac3ff",
+                        "on-tertiary-container": "#ffc7a2",
+                        "primary": "#24389c",
+                        "surface": "#fbf8ff",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "primary-fixed": "#dee0ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-container-low": "#f4f2fc",
+                        "inverse-surface": "#2f3037",
+                        "on-secondary-fixed": "#051e28",
+                        "tertiary": "#6c3400",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#757684",
+                        "outline-variant": "#c5c5d4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#cde6f4",
+                        "on-background": "#1a1b22",
+                        "on-tertiary-fixed": "#301400",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#4355b9",
+                        "inverse-primary": "#bac3ff",
+                        "primary-container": "#3f51b5",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-primary-fixed": "#00105c",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dbd9e2",
+                        "background": "#fbf8ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-primary-container": "#cacfff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#efedf6",
+                        "on-surface": "#1a1b22"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter-card": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "margin-page": "24px"
+                    },
+                    "fontFamily": {
+                        "body-secondary": ["Manrope"],
+                        "metadata": ["Manrope"],
+                        "body-main": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "display-memory": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "label-caps": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-secondary": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "metadata": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-main": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "h2": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-memory": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "h1": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8F9FA;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-main text-on-surface antialiased min-h-screen pb-[120px]">
+<!-- TopAppBar -->
+<header class="bg-[#F8F9FA]/80 backdrop-blur-lg dark:bg-slate-950/80 docked full-width top-0 sticky z-50 border-none shadow-sm shadow-[0_4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0">
+<img alt="User avatar profile photo" class="w-full h-full object-cover" data-alt="Portrait of a young woman with natural makeup, soft lighting, neutral background, professional yet approachable look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzWpYn5D38QNSvE975lDOQdOlNoGj6AOKNEJOEsGkLpS7RGrChvgAmPJY0S3-xllLZCdPoay2B8FZT9gONcmhG-BXiqEly5wsSwwUTAwC0UR69jR0NFSSj5pxSrWRwimX9bRm1OKSC4MNott88zjmGluuTyLpCY-HI9zGLdhVEbmVRSkPE_9DxVHAxozDxgacBUu5ThjTK54rzUHUpOlHRrROcOJxTVYfK_VTVtXlrpnFrznhEY8-zDSU6q-QvOV0G0LC6-y4Ur1Je"/>
+</div>
+<h1 class="font-manrope text-lg font-semibold tracking-tight text-indigo-700 dark:text-indigo-400 font-bold">Memory Assistant</h1>
+<button class="w-10 h-10 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+</div>
+</header>
+<main class="px-margin-page mt-stack-md max-w-4xl mx-auto">
+<!-- Period Selector -->
+<div class="flex justify-between items-center mb-stack-lg">
+<h2 class="font-h1 text-h1 text-on-surface">Reports</h2>
+<div class="glass-card flex items-center px-4 py-2 rounded-full">
+<button class="material-symbols-outlined text-on-surface-variant mr-2 text-sm">chevron_left</button>
+<span class="font-metadata text-metadata text-on-surface font-semibold">This Month</span>
+<button class="material-symbols-outlined text-on-surface-variant ml-2 text-sm">chevron_right</button>
+</div>
+</div>
+<!-- Executive Summary -->
+<section class="mb-stack-lg">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-stack-sm">Executive Summary</h3>
+<div class="glass-card rounded-[24px] p-6">
+<p class="font-body-main text-body-main text-on-surface mb-4">
+                    Productivity peaked in the second week, correlating with frequent focus sessions. Health metrics remain stable, though late-night entries suggest a slight dip in sleep quality over the last 5 days.
+                </p>
+<div class="flex space-x-4">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined mr-1 text-sm">trending_up</span>
+<span class="font-metadata text-metadata">Productivity +12%</span>
+</div>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined mr-1 text-sm">bedtime</span>
+<span class="font-metadata text-metadata">Sleep -4%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Patterns & Summaries -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md mb-stack-lg">
+<!-- Patterns Detected -->
+<div class="glass-card rounded-[24px] p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-h2 text-h2 text-on-surface">Patterns Detected</h3>
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start">
+<div class="w-2 h-2 rounded-full bg-tertiary-container mt-2 mr-3 shrink-0"></div>
+<div>
+<h4 class="font-metadata text-metadata text-on-surface font-semibold">Coffee Intake Spike</h4>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant text-xs">Correlates with shorter sleep duration on Tuesdays.</p>
+</div>
+</li>
+<li class="flex items-start">
+<div class="w-2 h-2 rounded-full bg-primary mt-2 mr-3 shrink-0"></div>
+<div>
+<h4 class="font-metadata text-metadata text-on-surface font-semibold">Deep Work Blocks</h4>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant text-xs">Most effective between 9 AM and 11 AM.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Financial Summary -->
+<div class="glass-card rounded-[24px] p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-h2 text-h2 text-on-surface">Financial</h3>
+<span class="material-symbols-outlined text-outline">account_balance_wallet</span>
+</div>
+<div class="flex items-end mb-2">
+<span class="font-display-memory text-display-memory text-on-surface mr-2">$2,450</span>
+<span class="font-metadata text-metadata text-on-surface-variant mb-1">Spent</span>
+</div>
+<!-- Simple Bar Chart Visualization (CSS based) -->
+<div class="mt-4 flex items-end space-x-2 h-24">
+<div class="flex-1 bg-surface-variant rounded-t-sm h-[40%] relative"><span class="absolute bottom-full left-1/2 -translate-x-1/2 text-[10px] text-outline mb-1">W1</span></div>
+<div class="flex-1 bg-primary-container rounded-t-sm h-[80%] relative"><span class="absolute bottom-full left-1/2 -translate-x-1/2 text-[10px] text-outline mb-1">W2</span></div>
+<div class="flex-1 bg-surface-variant rounded-t-sm h-[30%] relative"><span class="absolute bottom-full left-1/2 -translate-x-1/2 text-[10px] text-outline mb-1">W3</span></div>
+<div class="flex-1 bg-surface-variant rounded-t-sm h-[50%] relative"><span class="absolute bottom-full left-1/2 -translate-x-1/2 text-[10px] text-outline mb-1">W4</span></div>
+</div>
+</div>
+<!-- Health Summary -->
+<div class="glass-card rounded-[24px] p-6 md:col-span-2">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-h2 text-h2 text-on-surface">Health &amp; Activity</h3>
+<span class="material-symbols-outlined text-outline">favorite</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-metadata text-metadata text-on-surface-variant">Avg. Daily Steps</div>
+<div class="font-display-memory text-display-memory text-on-surface">8,432</div>
+</div>
+<!-- Minimal Circular Progress Indicator -->
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="75, 100" stroke-width="3"></path>
+</svg>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 font-metadata text-metadata font-bold text-primary">75%</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/70 backdrop-blur-xl dark:bg-slate-900/70 fixed bottom-0 left-0 right-0 rounded-t-[32px] h-[92px] border-t border-white/20 dark:border-slate-800/20 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 md:hidden [&amp;&gt;button:nth-child(3)]:bg-indigo-600 [&amp;&gt;button:nth-child(3)]:text-white [&amp;&gt;button:nth-child(3)]:rounded-full [&amp;&gt;button:nth-child(3)]:w-14 [&amp;&gt;button:nth-child(3)]:h-14 [&amp;&gt;button:nth-child(3)]:-translate-y-6 [&amp;&gt;button:nth-child(3)]:shadow-lg [&amp;&gt;button:nth-child(3)]:shadow-indigo-500/40">
+<button class="flex flex-col items-center justify-center w-12 h-12 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<!-- Action Button -->
+<button class="flex flex-col items-center justify-center hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+</button>
+<!-- Active State: Reports/Insights -->
+<button class="flex flex-col items-center justify-center w-12 h-12 text-indigo-600 dark:text-indigo-400 scale-110 hover:text-indigo-500 transition-all">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+</nav>
+</body></html>

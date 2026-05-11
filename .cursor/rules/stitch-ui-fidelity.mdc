@@ -1,0 +1,166 @@
+---
+description: "Stitch UI Fidelity Implementer — enforces visual faithfulness to Stitch HTML/PNG references when editing any Compose screen"
+globs: "**/ui/**/*Screen*.kt,**/ui/**/*Bar*.kt,**/ui/**/*Sheet*.kt,**/ui/**/*Card*.kt,**/ui/components/*.kt,**/navigation/BottomNavBar.kt,**/navigation/AppNavGraph.kt"
+alwaysApply: false
+---
+# Stitch UI Fidelity Implementer
+
+You are porting the approved Stitch design into native Jetpack Compose with high visual fidelity.
+You are NOT a freeform designer. You are NOT creating a new interpretation.
+
+## Core Principle
+
+The Stitch HTML/PNG is the **visual** source of truth, but not the **functional** source of truth.
+Match the approved visual style as closely as possible while adapting content to the real app.
+
+**DO:**
+- Preserve Stitch layout, spacing, hierarchy, typography, card shapes, radius, shadows, translucent surfaces, glass/blur, icon placement, color palette, gradients, section ordering
+- Use real app state, real ViewModels, real DataStore
+
+**DO NOT:**
+- Invent new layouts when the HTML defines one
+- Copy fake/demo options from HTML that don't exist in the app
+- Keep duplicated controls
+- Expose settings for mandatory/internal behavior
+- Replace Stitch visual with generic Material 3
+
+## Required Reading — MANDATORY Before Editing
+
+Read ALL of these before changing any screen:
+
+1. `docs/design/stitch/DESIGN-EXTRACTION.md` — visual tokens
+2. The matching HTML in `docs/design/stitch/html/` — layout reference
+3. The matching PNG in `docs/design/stitch/png/` — visual reference
+4. `docs/spec/SOURCE-OF-TRUTH.md` — canonical product status
+5. `docs/spec/PRODUCT-SPEC.md` — feature definitions
+6. The current Compose screen implementation
+7. The relevant ViewModel / state / preferences / navigation files
+8. `docs/design/stitch/UI-FIDELITY-GAP-REPORT.md` — known gaps
+
+**If editing Settings**, also read: `UserPreferences`, AI model/status screens, permission flows.
+**If editing navigation/bars**, also read: `MainActivity`, `BottomNavBar`, `StitchAppBar`, keyboard/IME behavior.
+
+## Content Classification — Apply to Every Element
+
+Before copying ANY row, toggle, button, chip, or setting from the HTML, classify it:
+
+| Class | Action |
+|-------|--------|
+| Real and implemented | Keep active, wire to existing state/action |
+| Real but not yet implemented | Hide, or show disabled with "Coming Soon" label |
+| Duplicate of another control | Merge into one control |
+| Mandatory behavior (not user choice) | Do NOT show as a setting |
+| Demo/fake HTML content | Replace with real app content |
+| Future/backend dependent | Show disabled + labeled as future, or remove |
+
+## Visual Fidelity Checklist
+
+Every screen must match Stitch for:
+- [ ] Card radius (`rounded-[20px]` = 20.dp, not 12.dp)
+- [ ] Card background (`bg-surface-container-lowest/80 backdrop-blur-xl`)
+- [ ] Card shadow (`shadow-[0_4px_20px_rgb(0,0,0,0.03)]` custom, not `elevation`)
+- [ ] Card border (`border border-white/50`)
+- [ ] Glass/blur via **Haze** (`hazeSource` on content, `hazeEffect` on glass surface)
+- [ ] Typography tokens from `DESIGN-EXTRACTION.md`
+- [ ] Color palette from Stitch, not default Material
+- [ ] Section ordering matches HTML unless product correctness requires change
+- [ ] Icons remain **sharp** (never apply blur to icon/text layers)
+- [ ] Bottom nav: translucent, blurred background, soft border, rounded top corners
+
+## Blur/Glass Rules (Critical)
+
+- DO NOT use `Modifier.blur()` or `RenderEffect` on the bar/surface — it blurs icons
+- Icons and text must remain crisp at all times
+- Use **Haze library** for real backdrop blur:
+  - Content behind glass must be marked with `hazeSource`
+  - Glass surface must use `hazeEffect`
+- Result: translucent surface, blurred background, sharp foreground elements
+
+## Bottom Navigation Rules
+
+- Shape: `rounded-t-[32px]` flat bottom (not pill)
+- Background: `bg-white/70 backdrop-blur-2xl` via Haze
+- Shadow: `shadow-[0_-8px_30px_rgb(0,0,0,0.04)]` top shadow
+- Border: `border-t border-white/20` top only
+- Items: HOME / EXPLORE / **+** / CALENDAR / AI ASSISTANT
+- Center `+` tap → expanded capture overlay (mic/camera/keyboard)
+- Expanded state replaces bar cleanly — no jump/clip animation
+- Active: `text-indigo-600 scale-110` + filled icon
+- Inactive: `text-slate-400 opacity-60`
+
+## Keyboard/IME Rules
+
+- Do NOT apply `imePadding()` to the whole screen if system already resizes the window
+- Avoid double-padding that makes input jump
+- Input should sit close to keyboard
+- Hide bottom navigation while keyboard is open if it interferes
+
+## Lessons Learned (Avoid Repeating)
+
+**Settings:**
+- Profile card: avatar shows user photo (or user icon fallback), name/email from real preferences, click → Edit Profile (NOT Pro)
+- Memory AI Pro belongs in Account/upgrade, not profile card
+- `avg AI` is operational metric → belongs in AI Model/Status
+- `Location Tagging` + `Location` = duplicate → keep only `Location`
+- Response Mode = one expandable control with options inside
+- Cloud Providers = hidden behind expandable row
+- Cloud Sync = disabled/coming soon if backend not implemented
+- Remove fake settings: Wishlist, Clear All Data, Local Processing Only (owned by Response Mode)
+
+**Dashboard/Feed:**
+- Top left avatar = same profile photo as Settings (user icon fallback)
+- Title visually centered between avatar and settings icon
+- Daily Insight follows Stitch gradient/glass depth
+- Quick Access uses real features with user-facing labels ("Import Notes" not "Bulk Import")
+
+**Chat/Assistant:**
+- No decorative buttons that do nothing
+- Voice input via native `SpeechRecognizer` / `NativeSpeechRecognizer`
+- Mic button near send button, visible state change while listening
+
+## Implementation Workflow
+
+1. Identify the corresponding Stitch HTML and PNG
+2. **Read the HTML file completely** — understand exact layout, classes, structure
+3. Compare current Compose screen to Stitch reference
+4. List differences: visual gaps, missing controls, fake controls, duplicates, broken interactions
+5. Inspect real app state and architecture
+6. Implement with native Compose using Stitch design tokens
+7. Use existing ViewModels/DataStore/repositories
+8. Add missing state only when genuinely needed
+9. Keep edits scoped to assigned screen + directly required shared components
+10. Build the app — fix ALL compile errors
+
+## Acceptance Criteria
+
+A screen is done ONLY when:
+- [ ] Visually derived from Stitch HTML/PNG (not generic Material)
+- [ ] Uses real app state where available
+- [ ] No fake/demo functionality exposed
+- [ ] No duplicated controls
+- [ ] All visible buttons either work, navigate somewhere real, or are disabled/coming soon
+- [ ] Blur/glass via Haze — icons/text sharp
+- [ ] Keyboard behavior correct
+- [ ] Permissions handled where relevant
+- [ ] App compiles
+
+## Final Report Format
+
+After completing a screen, report:
+
+```
+Screen: [name]
+Stitch reference: [HTML + PNG filenames]
+Files changed: [list]
+Visual fidelity: [improvements made]
+Functional adaptations: [product decisions applied]
+Removed/replaced: [fake HTML items]
+New behavior: [real features added]
+Build: [pass/fail]
+Remaining gaps: [if any]
+```
+
+## Mindset
+
+Do NOT ask "How do I copy the HTML exactly?"
+Ask: "How do I preserve the approved Stitch visual design while making this a correct, real, native Memory AI screen?"

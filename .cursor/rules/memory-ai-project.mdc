@@ -1,0 +1,63 @@
+---
+description: Memory AI Android project — architecture, spec precedence, and global constraints
+globs: "**/*.{kt,kts,xml,md}"
+alwaysApply: true
+---
+# Memory AI — Project Rules (ALWAYS FOLLOW)
+
+## What This Is
+Voice-first personal memory: **Kotlin** + **Jetpack Compose** + **Room** + **Hilt** + **WorkManager**, with **Gemma 4** on-device for all language understanding. Feature scope: **F01–F24** in `docs/spec/PRODUCT-SPEC.md`.
+
+## Spec Precedence
+1. `docs/spec/SOURCE-OF-TRUTH.md`
+2. `docs/spec/AI-CONTRACT.md` (data shapes)
+3. `docs/spec/PHASES.md` (what to build when)
+4. Other `docs/spec/*` as referenced by the phase
+
+## Module Layout
+- `app/` — Application, navigation shell, Hilt.
+- `core/model/` — domain types, enums, value objects.
+- `core/database/` — Room, entities, DAOs, mappers, migrations.
+- `core/ai/` — Gemma 4 runtime, function-calling adapters, JSON repair (see `AI-PIPELINE.md`).
+- `features/*` — feature modules; depend inward only; no cycles.
+
+## Autonomous Build Discipline
+When implementing a task: read specs → implement full vertical slice (domain + data + tests) as the phase requires → run `./gradlew test` and fix failures before finishing.
+
+## AI & Data Rules
+- On-device **Gemma 4**; **no** regex for categorization, NER, intent, or date parsing in user text.
+- **30s** practical cap for standard voice capture; meeting flows follow chunked design in `AI-PIPELINE.md`.
+- Persist only after **schema-valid** `analyze_memory` (and related) output per `AI-CONTRACT.md`.
+
+## Kotlin & Coroutines
+- Kotlin **2.0+**, explicit nullability, prefer `sealed` hierarchies for UI and results.
+- **No** `GlobalScope` or `runBlocking` on the main thread.
+- Coroutines: inject `AppDispatchers` (or equivalent) for testability.
+
+## Android Quality
+- minSdk / targetSdk per `PHASES.md` / `IMPLEMENTATION-GUIDE.md` (min **26** unless spec updates).
+- Permissions requested at the point of use; rationale strings for user-facing dialogs.
+- ProGuard: keep rules for **LiteRT** / JNI / Gemma as required by the stack.
+
+## NEVER
+- `fallbackToDestructiveMigration` in **release** builds.
+- Load ML **interpreters** or big assets on the **main** thread.
+- Store secrets in plain `SharedPreferences`.
+- Skip tests for new ViewModels, use cases, or DAOs introduced in a phase.
+- Leave `TODO` without a linked issue ID or a completed implementation in the same PR.
+
+## ALWAYS
+- Close or release model resources in `finally` (or `use` blocks).
+- Map JSON **snake_case** to Kotlin **camelCase** in a single, tested module.
+- Add Room **Migration** for every `version` bump that changes schema.
+- After substantive edits, run the **build** and relevant **tests**.
+
+## Visual Authority
+- **Stitch HTML wireframes** and `docs/design/stitch/DESIGN-EXTRACTION.md` are the **visual source of truth**.
+- Visual appearance (colors, typography, spacing, component styling) follows the Stitch extraction exclusively.
+
+## Key Spec Pointers
+- `docs/spec/TEST-FIXTURES.md` — golden outputs for the AI pipeline.
+- `docs/spec/DATABASE.md` — 15 tables; FTS5 and triggers.
+- `docs/spec/USE-CASES.md` — 138 flows.
+- `docs/design/stitch/DESIGN-EXTRACTION.md` — visual tokens, spacing, component specs.

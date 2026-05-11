@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory AI - Voice Capture</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f4f2fc",
+                    "outline-variant": "#c5c5d4",
+                    "tertiary-fixed": "#ffdcc6",
+                    "surface-variant": "#e3e1ea",
+                    "secondary-fixed": "#cde6f4",
+                    "on-tertiary-fixed": "#301400",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "surface-bright": "#fbf8ff",
+                    "primary-fixed-dim": "#bac3ff",
+                    "outline": "#757684",
+                    "on-primary-fixed-variant": "#293ca0",
+                    "on-primary-fixed": "#00105c",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e3e1ea",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "surface": "#fbf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#4a626d",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "on-background": "#1a1b22",
+                    "inverse-primary": "#bac3ff",
+                    "secondary-container": "#cde6f4",
+                    "on-secondary-container": "#506873",
+                    "surface-container-high": "#e9e7f0",
+                    "on-primary-container": "#cacfff",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "primary": "#24389c",
+                    "on-secondary-fixed": "#051e28",
+                    "surface-dim": "#dbd9e2",
+                    "on-surface": "#1a1b22",
+                    "inverse-on-surface": "#f2eff9",
+                    "primary-container": "#3f51b5",
+                    "surface-tint": "#4355b9",
+                    "primary-fixed": "#dee0ff",
+                    "on-tertiary-container": "#ffc7a2",
+                    "on-surface-variant": "#454652",
+                    "inverse-surface": "#2f3037",
+                    "tertiary": "#6c3400",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb784",
+                    "surface-container": "#efedf6",
+                    "error": "#ba1a1a",
+                    "background": "#fbf8ff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#8f4700"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "margin-page": "24px",
+                    "stack-lg": "32px",
+                    "gutter-card": "16px"
+            },
+            "fontFamily": {
+                    "h1": ["Manrope"],
+                    "body-main": ["Manrope"],
+                    "metadata": ["Manrope"],
+                    "display-memory": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "body-secondary": ["Manrope"],
+                    "h2": ["Manrope"]
+            },
+            "fontSize": {
+                    "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-main": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "metadata": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-memory": ["24px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-secondary": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "h2": ["17px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-main antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm shadow-indigo-500/5">
+<div class="h-10 w-10 rounded-full overflow-hidden flex-shrink-0 bg-surface-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="close up portrait of a young woman with warm natural lighting and a soft blurred background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKXF8f9Mv_9ddn6CNzKaRpBFL4wBrpCIdGcaLeBuVdUJCPjrsvJJRXU4Rs-xoFVTjqHTfp1VYP0AJFBjlARtt9NjSfQNqpNAOFPqwFi3mSSR_Hdrxy9eRqiDoioh-SFWvcj0kpBIntt6nrO3dmg4dYRXeHr4SOWtgDa27zh5sEsToyb6wEZ1yLH8qpa_QC37jdzKRldlovoSaxd4AQMZYQhFSkbWjNYn9k7z5za-MTXBRNVHcjKPBYVZ4CNFYgyZlsCbO8wYT_k_U3"/>
+</div>
+<h1 class="font-manrope text-lg font-semibold tracking-tight text-indigo-600 dark:text-indigo-400">Memory AI</h1>
+<button class="text-slate-400 dark:text-slate-500 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Capture Canvas (Navigation suppressed due to task focus) -->
+<main class="flex-1 flex flex-col items-center justify-center pt-24 pb-32 px-margin-page relative">
+<!-- Subtle Background Blur Layer (Level 3 emulation for focus) -->
+<div class="absolute inset-0 bg-surface-bright/40 backdrop-blur-[2px] pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center w-full max-w-md mx-auto">
+<!-- Voice Orb / Waveform Indicator -->
+<div class="relative flex items-center justify-center w-64 h-64 mb-stack-lg">
+<!-- Static layered glows representing active listening state -->
+<div class="absolute inset-0 rounded-full bg-primary/5 scale-[1.3] shadow-xl shadow-primary/5"></div>
+<div class="absolute inset-0 rounded-full bg-primary/10 scale-[1.1] shadow-lg shadow-primary/10"></div>
+<!-- Core Microphone Button (Active State) -->
+<div class="relative z-10 w-24 h-24 rounded-full bg-primary shadow-[0_8px_32px_rgba(36,56,156,0.4)] flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+</div>
+<!-- Timer -->
+<div class="font-h1 text-h1 text-primary mb-stack-md tabular-nums tracking-wider">
+                00:14
+            </div>
+<!-- Real-time Transcription Preview -->
+<div class="w-full bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)] border border-white/50 text-center min-h-[140px] flex items-center justify-center">
+<p class="font-display-memory text-display-memory text-on-surface">
+<span class="text-outline-variant transition-opacity duration-300">I need to remember to </span>
+<span class="text-on-surface">buy coffee beans from the new roaster downtown...</span>
+</p>
+</div>
+</div>
+</main>
+<!-- Task-Focused Floating Controls (replaces BottomNavBar in this context) -->
+<div class="fixed bottom-0 w-full px-margin-page pb-[env(safe-area-inset-bottom,32px)] pt-12 bg-gradient-to-t from-background via-background/90 to-transparent flex justify-center items-center z-50">
+<div class="flex items-center gap-6">
+<!-- Cancel / Delete -->
+<button class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-surface-variant shadow-sm transition-all">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<!-- Stop / Save -->
+<button class="h-16 px-8 rounded-full bg-on-background text-surface-container-lowest flex items-center justify-center gap-3 shadow-[0_8px_20px_rgba(26,27,34,0.15)] hover:bg-inverse-surface transition-all font-body-main text-body-main font-semibold">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">stop_circle</span>
+                Done
+            </button>
+</div>
+</div>
+</body></html>

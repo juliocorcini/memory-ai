@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory Assistant - People Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#454652",
+                        "secondary": "#4a626d",
+                        "on-secondary-container": "#506873",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2eff9",
+                        "tertiary-container": "#8f4700",
+                        "surface-variant": "#e3e1ea",
+                        "surface-container-high": "#e9e7f0",
+                        "surface-container-highest": "#e3e1ea",
+                        "secondary-container": "#cde6f4",
+                        "surface-bright": "#fbf8ff",
+                        "primary-fixed-dim": "#bac3ff",
+                        "on-tertiary-container": "#ffc7a2",
+                        "primary": "#24389c",
+                        "surface": "#fbf8ff",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "primary-fixed": "#dee0ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-container-low": "#f4f2fc",
+                        "inverse-surface": "#2f3037",
+                        "on-secondary-fixed": "#051e28",
+                        "tertiary": "#6c3400",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#757684",
+                        "outline-variant": "#c5c5d4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#cde6f4",
+                        "on-background": "#1a1b22",
+                        "on-tertiary-fixed": "#301400",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#4355b9",
+                        "inverse-primary": "#bac3ff",
+                        "primary-container": "#3f51b5",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-primary-fixed": "#00105c",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dbd9e2",
+                        "background": "#fbf8ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-primary-container": "#cacfff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#efedf6",
+                        "on-surface": "#1a1b22"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter-card": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "margin-page": "24px"
+                    },
+                    "fontFamily": {
+                        "body-secondary": ["Manrope"],
+                        "metadata": ["Manrope"],
+                        "body-main": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "display-memory": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "label-caps": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-secondary": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "metadata": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-main": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "h2": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-memory": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "h1": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Ambient shadow utility to simulate "Level 1" soft depth without borders */
+        .ambient-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen text-on-background font-body-main pb-[120px]">
+<!-- TopAppBar -->
+<header class="bg-[#F8F9FA]/80 backdrop-blur-lg dark:bg-slate-950/80 docked full-width top-0 sticky z-50 border-none shadow-sm shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200 cursor-pointer">
+<img alt="User avatar profile photo" class="w-8 h-8 rounded-full object-cover" data-alt="close-up of a professional warm headshot of a person with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuAfs-zFiighVwrEQKI11L0W2h1xrv7AF6STMG2HNEv_0zG-DH8G-bwZ6zwA_uEeDYSR5hnGqdnOvowFO50wY5mqzjJwb-rG9k7zL2A4MMA4exKCDN22U5Cyt-9W0XsB7_S9huWZnC_0x36kM0QkaGoJs2B8I95ZBPdPAGXGtur-0E0fzZBU8PzcCOItCfBFBcXo5mPXmy-n_WjUl2uLFXF0tlN6ANMl3qh94O7QpJ4VvmJTgez1soY5uruS6M8TBnJlD8_3g6c38s"/>
+</div>
+<h1 class="font-manrope text-lg font-semibold tracking-tight text-indigo-700 dark:text-indigo-400 font-bold">
+            Memory Assistant
+        </h1>
+<button class="text-indigo-600 dark:text-indigo-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200 p-2 flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="px-margin-page py-stack-lg flex flex-col gap-stack-lg max-w-4xl mx-auto">
+<!-- Header & Search -->
+<section class="flex flex-col gap-stack-md">
+<div>
+<h2 class="font-display-memory text-display-memory text-on-surface">People Hub</h2>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant">Entities and connections extracted from your memories.</p>
+</div>
+<div class="bg-surface-variant/50 rounded-xl p-3 flex items-center gap-3 backdrop-blur-sm">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none outline-none w-full font-body-main text-body-main text-on-surface placeholder-outline focus:ring-0" placeholder="Search by name, relation, or context..." type="text"/>
+</div>
+</section>
+<!-- Bento Grid: Close Circle -->
+<section class="flex flex-col gap-stack-sm">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest pl-1">Close Circle</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-card">
+<!-- Large Card 1 -->
+<div class="bg-surface-container-lowest/70 backdrop-blur-xl rounded-xl p-6 flex items-start gap-4 ambient-shadow relative overflow-hidden group cursor-pointer hover:bg-surface-container-lowest/90 transition-colors">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-container opacity-50"></div>
+<img alt="Sarah avatar" class="w-16 h-16 rounded-full object-cover shadow-sm" data-alt="portrait of a young woman smiling in a sunlit park with soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVzsJyeThH487WXWWa2358gDH2CwZli00LIRTn-ALH9t06-mQk8NTPD6PFLxkMNph-Av6Ocxg9ec33feAGiiXXsGuP70S01ccwDxRWeuNTj5njs-sj-QGPFUctaA8_N2low10c8wvrPsl1V_bEPiqHC9Vnz7Uf_aDClI1KDkKzMp0qPh6sVIqclApCMkI1lGv5Adi--exE898PoiqS_sUXn1WHxNmRAo0s8sF0Ihv0PESdZZVhrx7wxFXUNAzOaK4nk4yyfOEeTrza"/>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-h2 text-h2 text-on-surface">Sarah Jenkins</h4>
+<span class="bg-tertiary-container/10 text-tertiary-container font-label-caps text-label-caps px-2 py-1 rounded-md">Partner</span>
+</div>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant mt-1 line-clamp-2">Mentioned in weekend trip to the coast, coffee shop discussions, and apartment hunting.</p>
+<div class="flex items-center gap-1 mt-3 text-primary">
+<span class="material-symbols-outlined fill text-[16px]">menu_book</span>
+<span class="font-metadata text-metadata">142 Memories</span>
+</div>
+</div>
+</div>
+<!-- Large Card 2 -->
+<div class="bg-surface-container-lowest/70 backdrop-blur-xl rounded-xl p-6 flex items-start gap-4 ambient-shadow relative overflow-hidden group cursor-pointer hover:bg-surface-container-lowest/90 transition-colors">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary opacity-50"></div>
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-h1 text-h1 shadow-sm">
+                        MR
+                    </div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-h2 text-h2 text-on-surface">Marcus Reed</h4>
+<span class="bg-primary/10 text-primary font-label-caps text-label-caps px-2 py-1 rounded-md">Colleague</span>
+</div>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant mt-1 line-clamp-2">Project alpha milestones, design system reviews, and Tuesday sync notes.</p>
+<div class="flex items-center gap-1 mt-3 text-primary">
+<span class="material-symbols-outlined fill text-[16px]">menu_book</span>
+<span class="font-metadata text-metadata">87 Memories</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Grid: Familiar Faces -->
+<section class="flex flex-col gap-stack-sm">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest pl-1">Familiar Faces</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-card">
+<!-- Small Card 1 -->
+<div class="bg-surface-container-lowest/60 backdrop-blur-lg rounded-xl p-4 flex flex-col items-center text-center gap-2 ambient-shadow cursor-pointer hover:bg-surface-container-lowest/80 transition-colors">
+<img alt="Elena avatar" class="w-12 h-12 rounded-full object-cover" data-alt="headshot of a mature woman with glasses in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3LHHHOiAdMeNURb5SQPHEWfILr5Uephaxgw71el-QOcCn8TqZ0r-U8uCzdNBdusxK13MawHYw_F5_PTYSV5eSSB29ZY-OSTzw4sTrCMbbQOAX3PpF4te_euYQWFGc0Cw1WGgqtQkz-3xchTBefng_k30fEiAzU8uegjg122FUFIb9BxllnflbNybsD6skTXLPAq4pva9pK5kuGq1hJJgVWDslMUo5mYQ46Mj_WWmrLLWHpzfTpbeyIR9XYXlsciNY9UfRoBolhvdz"/>
+<div>
+<h4 class="font-body-main text-body-main text-on-surface font-medium leading-tight">Elena V.</h4>
+<span class="font-metadata text-metadata text-outline">Mentor</span>
+</div>
+<div class="font-metadata text-metadata text-primary mt-1">
+                        34 Memories
+                    </div>
+</div>
+<!-- Small Card 2 -->
+<div class="bg-surface-container-lowest/60 backdrop-blur-lg rounded-xl p-4 flex flex-col items-center text-center gap-2 ambient-shadow cursor-pointer hover:bg-surface-container-lowest/80 transition-colors">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-h2 text-h2">
+                        JD
+                    </div>
+<div>
+<h4 class="font-body-main text-body-main text-on-surface font-medium leading-tight">James D.</h4>
+<span class="font-metadata text-metadata text-outline">Friend</span>
+</div>
+<div class="font-metadata text-metadata text-primary mt-1">
+                        28 Memories
+                    </div>
+</div>
+<!-- Small Card 3 -->
+<div class="bg-surface-container-lowest/60 backdrop-blur-lg rounded-xl p-4 flex flex-col items-center text-center gap-2 ambient-shadow cursor-pointer hover:bg-surface-container-lowest/80 transition-colors">
+<img alt="Chloe avatar" class="w-12 h-12 rounded-full object-cover" data-alt="candid photo of a young woman laughing in a cafe environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLRaIoSsFlVLTi0uaL6RZjdbtzgQkcSiQ7gRZCV629nJuUfFNbfKPBzwhwCc9jUjCtXTFaMEIHckLm37SXcIiCENTc2DYWvM5zvP7oVrtWI6Skz2uPYjCEuigaJz-6z9eMFt3B3ikYR_4ygUNZVLB6Hv4ehO-LxcXl6RmyfUkVD7tsu64B89HxEUee9SloAyNGnhYR8AZ7l3snfAiuFWVH8T4pvkcSmQAB2qUcWr58cx2eiTYf7dRVukmwyUowP-ivKCntGPW1AWCO"/>
+<div>
+<h4 class="font-body-main text-body-main text-on-surface font-medium leading-tight">Chloe S.</h4>
+<span class="font-metadata text-metadata text-outline">Sibling</span>
+</div>
+<div class="font-metadata text-metadata text-primary mt-1">
+                        56 Memories
+                    </div>
+</div>
+<!-- Small Card 4 -->
+<div class="bg-surface-container-lowest/60 backdrop-blur-lg rounded-xl p-4 flex flex-col items-center text-center gap-2 ambient-shadow cursor-pointer hover:bg-surface-container-lowest/80 transition-colors">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant font-h2 text-h2">
+                        AT
+                    </div>
+<div>
+<h4 class="font-body-main text-body-main text-on-surface font-medium leading-tight">Alex T.</h4>
+<span class="font-metadata text-metadata text-outline">Neighbor</span>
+</div>
+<div class="font-metadata text-metadata text-primary mt-1">
+                        12 Memories
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/70 backdrop-blur-xl dark:bg-slate-900/70 fixed bottom-0 left-0 right-0 rounded-t-[32px] h-[92px] border-t border-white/20 dark:border-slate-800/20 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 [&amp;&gt;button:nth-child(3)]:bg-indigo-600 [&amp;&gt;button:nth-child(3)]:text-white [&amp;&gt;button:nth-child(3)]:rounded-full [&amp;&gt;button:nth-child(3)]:w-14 [&amp;&gt;button:nth-child(3)]:h-14 [&amp;&gt;button:nth-child(3)]:-translate-y-6 [&amp;&gt;button:nth-child(3)]:shadow-lg [&amp;&gt;button:nth-child(3)]:shadow-indigo-500/40">
+<button class="flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all font-manrope text-[10px] font-medium w-16">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all font-manrope text-[10px] font-medium w-16">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex items-center justify-center hover:text-indigo-500 transition-all focus:outline-none">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-indigo-500 transition-all font-manrope text-[10px] font-medium w-16">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<!-- Active State applied to auto_awesome as it fits the "extracted entities/intelligence" context best for a People Hub -->
+<button class="flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400 scale-110 hover:text-indigo-500 transition-all font-manrope text-[10px] font-medium w-16">
+<span class="material-symbols-outlined fill">auto_awesome</span>
+</button>
+</nav>
+</body></html>

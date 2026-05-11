@@ -1,0 +1,170 @@
+---
+description: "Mermaid database diagram notation for `.cursor/docs/diagrams`: ER schema diagrams (`erDiagram`). Covers Room entities, columns, types, nullability, indexes. Use for Renata or any agent editing database diagram sources."
+globs: .cursor/docs/diagrams/**
+alwaysApply: false
+---
+
+# Diagrams — Database (ER Schema)
+
+Applies under **`.cursor/docs/diagrams/`**. Hub: **`.cursor/docs/INDEX.md`** → **`diagrams/INDEX.md`**. Do not guess filenames; update **`diagrams/INDEX.md`** when adding exports.
+
+**Prerequisites:** Read **`.cursor/rules/database-architecture-guidelines.mdc`** and **`.cursor/rules/room-patterns.mdc`** before creating diagrams — apply normalization, integrity, naming, and Room conventions.
+
+## Folders
+
+| Path | Role |
+|------|------|
+| **`raw/`** | Source: **`YYYY-MM-DD-schema-*.mmd`** |
+| **`exported/`** | **`mmdc` output** (PNG; optional SVG/PDF) |
+
+---
+
+## Diagram type
+
+### `schema-` — Entity-Relationship diagram
+
+Uses Mermaid **`erDiagram`**. Shows Room entities (tables), columns, data types, nullability, primary keys, foreign keys, indexes, relationships, and cardinality.
+
+---
+
+## Schema diagram (`erDiagram`) conventions
+
+### Scope per diagram
+
+Show **tables touched by the plan** plus **1–2 adjacent tables** for FK clarity (parent/child context). Do not diagram the entire database — only the bounded context relevant to the task.
+
+### Detail level — full columns
+
+Every entity must show **all columns** with:
+- **Room/SQLite types** (e.g. `INTEGER`, `TEXT`, `REAL`, `BLOB`)
+- **Nullability** — mark nullable columns with `NULL` suffix; non-null columns with `NOT_NULL`
+- **Primary keys** — mark with `PK`
+- **Foreign keys** — mark with `FK`
+- **Unique constraints** — mark with `UK`
+- **Indexes** — document via `@Index` annotations or notes
+
+### Target state only
+
+When the existing schema violates **`database-architecture-guidelines.mdc`** (e.g. missing junction table, denormalized columns), diagram the **target state** — what the schema should look like after the migration. Do not draw legacy violations.
+
+### Composite keys
+
+Mermaid `erDiagram` does not natively support composite keys. Accept this limitation — represent composite keys as text notes or by marking each column in the composite with `PK` and adding a note.
+
+### Language
+
+**Always English** for entity names, column names, and labels.
+
+### FTS tables and views
+
+**Include** FTS virtual tables (`@Fts4`) and `@DatabaseView` in the diagram when they exist in the scope.
+
+### Syntax example
+
+```
+erDiagram
+    MemoryEntity {
+        INTEGER id PK "NOT_NULL autoGenerate"
+        TEXT rawText "NOT_NULL"
+        TEXT category "NULL"
+        INTEGER capturedAt "NOT_NULL"
+        INTEGER isProcessed "NOT_NULL default 0"
+        TEXT sourceType "NOT_NULL"
+    }
+    TagEntity {
+        INTEGER id PK "NOT_NULL autoGenerate"
+        TEXT name UK "NOT_NULL"
+    }
+    MemoryTagCrossRef {
+        INTEGER memoryId PK_FK "NOT_NULL"
+        INTEGER tagId PK_FK "NOT_NULL"
+    }
+    MemoryEntity ||--o{ MemoryTagCrossRef : "has tags"
+    TagEntity ||--o{ MemoryTagCrossRef : "tagged in"
+```
+
+### Relationship cardinality
+
+| Syntax | Meaning |
+|--------|---------|
+| `\|\|--\|\|` | One to one |
+| `\|\|--o{` | One to many |
+| `}o--\|\|` | Many to one |
+| `}o--o{` | Many to many (should use junction table) |
+
+### Relationship labels
+
+Every relationship **must** have a descriptive label:
+
+```
+Room ||--o{ RoomPreset : "has presets"
+User ||--o{ Session : "owns sessions"
+```
+
+---
+
+## File naming
+
+| Prefix | Content | Mermaid type |
+|--------|---------|--------------|
+| **`schema-`** | ER / entity-relationship | `erDiagram` |
+
+```
+raw/YYYY-MM-DD-schema-nome.mmd
+exported/YYYY-MM-DD-schema-nome.png
+```
+
+Examples:
+
+```
+raw/2026-04-23-schema-memory-capture.mmd
+exported/2026-04-23-schema-memory-capture.png
+```
+
+---
+
+## Export
+
+Follow **`diagrams-mermaid-export.mdc`** (Docker or npx with `mermaid-config.json`). Renata decides **`-w`** and **`-H`** per diagram based on content:
+
+- `erDiagram` tends to be **wide** — start with `-w 4200 -H 3000` and increase as needed.
+- If clipped, increase dimensions or scale (`-s`).
+
+---
+
+## Workflow position
+
+| Phase | Diagram | Trigger |
+|-------|---------|---------|
+| After Sofia's plan, before implementation | **`schema-`** | When the plan touches DB (parallel to Isabela) |
+| Schema design / implementation | **`schema-`** | When ER model is non-trivial |
+| After implementation | Update `schema-` | If the entity model changed |
+
+### Approval gate
+
+- **New tables:** `schema-` approval is a **formal gate** before coding.
+- **Changes to existing tables:** `schema-` is **advisory**.
+- **Post-implementation update:** Updating diagrams is **required** when implementation diverges.
+
+---
+
+## Ownership
+
+**Anyone** may author `schema-` diagrams, but **Renata reviews** all database diagrams before they are considered final.
+
+---
+
+## INDEX
+
+- **One table row per** **`exported/*.png`**. Summary: **`raw/`** file, **`../plans/…`** link, list of entities in the diagram.
+- Cross-reference related `molecular-`, `class-`, and `schema-` diagrams when they share the same Sofia plan.
+
+---
+
+## Related rules
+
+- Database modeling principles → **`database-architecture-guidelines.mdc`**
+- Room/DAO patterns → **`room-patterns.mdc`**
+- Molecular architecture diagrams → **`diagrams-mermaid-syntax.mdc`** (Isabela)
+- Class diagrams → **`diagrams-class-syntax.mdc`** (Matheus)
+- PNG generation → **`diagrams-mermaid-export.mdc`**

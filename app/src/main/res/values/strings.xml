@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Memory AI</string>
+    <string name="voice_capture_placeholder">Voice note</string>
+    <string name="analyzing_ellipsis">Analyzing…</string>
+    <string name="memory_card_actions_hint">Actions</string>
+    <string name="category_task">Task</string>
+    <string name="category_idea">Idea</string>
+    <string name="category_person">Person</string>
+    <string name="category_event">Event</string>
+    <string name="category_health">Health</string>
+    <string name="category_financial">Financial</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_location">Location</string>
+    <string name="category_learning">Learning</string>
+    <string name="category_general">General</string>
+    <string name="capture_done">Done</string>
+    <string name="capture_saving">Saving…</string>
+    <string name="live_transcript_label">Live transcript</string>
+    <string name="capture_live_transcript_placeholder">Speak clearly — text will appear here as you talk.</string>
+    <string name="cd_live_transcript">Live transcription</string>
+    <string name="capture_stt_listening">Listening…</string>
+    <string name="capture_stt_unavailable">Transcription unavailable</string>
+    <string name="capture_recording_indicator">Your voice is being recorded</string>
+    <string name="capture_will_transcribe">Transcription starts automatically after capture</string>
+    <string name="card_transcribing">Transcribing voice…</string>
+    <string name="card_ai_analyzing">AI analyzing…</string>
+    <string name="feed_empty_message">Tap the mic to capture your first memory</string>
+    <string name="feed_recent_flow">Recent Flow</string>
+    <string name="feed_view_details">Ver detalhes</string>
+    <plurals name="feed_multi_note_count">
+        <item quantity="one">%1$d derived note</item>
+        <item quantity="other">%1$d derived notes</item>
+    </plurals>
+    <string name="daily_insight_title">Daily Insight</string>
+    <string name="memory_card_multi_note">Multi-note</string>
+    <string name="memory_actions_menu">Memory actions</string>
+    <string name="feed_quick_capture_hint">Quick text capture…</string>
+    <string name="cd_open_voice_capture">Open voice capture</string>
+    <string name="text_capture_title">Text memory</string>
+    <string name="text_capture_placeholder">What is on your mind?</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_memory">Save memory</string>
+    <string name="share_preview_title">Save shared text</string>
+    <string name="share_preview_title_photo">Save shared photo</string>
+    <string name="action_save_photo_memory">Save photo memory</string>
+    <string name="share_source_label">From: %1$s</string>
+
+    <string name="search_hint">Search memories</string>
+    <string name="search_empty">Search your memories</string>
+    <string name="search_no_results">No results for \"%1$s\"</string>
+    <string name="search_filter_all">All</string>
+
+    <string name="calendar_today">Today</string>
+    <string name="calendar_upcoming">Upcoming</string>
+    <string name="calendar_overdue">Overdue</string>
+    <string name="calendar_no_events">No events</string>
+    <string name="calendar_no_overdue">Nothing overdue</string>
+    <string name="calendar_all_day">All day</string>
+    <string name="calendar_prev_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_selected_day">Events on %1$s</string>
+    <string name="calendar_dow_sun">S</string>
+    <string name="calendar_dow_mon">M</string>
+    <string name="calendar_dow_tue">T</string>
+    <string name="calendar_dow_wed">W</string>
+    <string name="calendar_dow_thu">T</string>
+    <string name="calendar_dow_fri">F</string>
+    <string name="calendar_dow_sat">S</string>
+
+    <string name="detail_actions_title">Ações</string>
+    <plurals name="detail_pending_action_count">
+        <item quantity="one">%1$d ação pendente</item>
+        <item quantity="other">%1$d ações pendentes</item>
+    </plurals>
+    <string name="detail_entities_title">Entidades</string>
+    <string name="detail_dates_title">Dates</string>
+    <string name="detail_metadata_title">Detalhes</string>
+    <string name="detail_not_found">Não foi possível carregar esta memória.</string>
+    <string name="detail_memory_badge">Memória</string>
+    <string name="detail_deadline_title">Prazo final</string>
+    <string name="detail_deadline_subtitle">Data extraída automaticamente</string>
+    <string name="detail_status_pending">Pendente</string>
+    <string name="detail_action_due_date">Prazo: %1$s</string>
+    <string name="detail_action_mark_done">Marcar ação como concluída: %1$s</string>
+    <string name="detail_action_mark_pending">Marcar ação como pendente: %1$s</string>
+    <string name="detail_source_prefix">Origem:</string>
+    <string name="detail_created_prefix">Criado em:</string>
+    <string name="detail_location_prefix">Localização:</string>
+    <string name="detail_source_label">Origem: %1$s</string>
+    <string name="detail_created_label">Criado em: %1$s</string>
+    <string name="detail_location_label">Localização: %1$s</string>
+    <string name="detail_resolved_date_label">Resolved: %1$s</string>
+    <string name="detail_chains_title">Memórias relacionadas</string>
+    <string name="detail_similar_title">Memórias semelhantes</string>
+    <string name="detail_delete_confirm">Excluir esta memória?</string>
+    <string name="detail_save_reprocess">Salvar e reprocessar</string>
+    <string name="detail_edit_memory">Editar memória</string>
+    <string name="detail_delete_memory">Excluir memória</string>
+    <string name="detail_category_task">Tarefa</string>
+    <string name="detail_category_idea">Ideia</string>
+    <string name="detail_category_person">Pessoa</string>
+    <string name="detail_category_event">Evento</string>
+    <string name="detail_category_health">Saúde</string>
+    <string name="detail_category_financial">Financeiro</string>
+    <string name="detail_category_shopping">Compras</string>
+    <string name="detail_category_location">Localização</string>
+    <string name="detail_category_learning">Aprendizado</string>
+    <string name="detail_category_general">Geral</string>
+    <string name="detail_urgency_high">Alta prioridade</string>
+    <string name="detail_urgency_medium">Média prioridade</string>
+    <string name="detail_urgency_low">Baixa prioridade</string>
+    <string name="detail_urgency_none">Sem prioridade</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_reprocess">Reprocess</string>
+    <string name="action_share">Share</string>
+    <string name="share_chooser_title">Share</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_back">Back</string>
+
+    <string name="source_voice">Voz</string>
+    <string name="source_text">Texto</string>
+    <string name="source_share">Compartilhamento</string>
+    <string name="source_photo">Foto</string>
+
+    <string name="entity_type_person">Person</string>
+    <string name="entity_type_place">Place</string>
+    <string name="entity_type_amount">Amount</string>
+    <string name="entity_type_date">Date</string>
+    <string name="entity_type_product">Product</string>
+    <string name="entity_type_organization">Organization</string>
+    <string name="entity_type_phone">Phone</string>
+    <string name="entity_type_email">Email</string>
+
+    <string name="export_json">Export JSON</string>
+    <string name="export_markdown">Export Markdown</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_title">Export Data</string>
+    <string name="export_success">Export completed</string>
+    <string name="reminders_title">Reminders</string>
+    <string name="reminder_notification_title">Memory reminder</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_features">Features</string>
+    <string name="settings_preferences">Preferences</string>
+    <string name="settings_language_title">App language</string>
+    <string name="settings_language_subtitle">Used to correct voice transcripts and AI responses</string>
+    <string name="settings_language_auto">Auto detect</string>
+    <string name="settings_language_pt_br">Portuguese (Brazil)</string>
+    <string name="settings_language_en_us">English (US)</string>
+    <string name="settings_language_es_es">Spanish</string>
+    <string name="settings_language_dropdown_cd">Choose app language</string>
+    <string name="settings_about">About</string>
+    <string name="settings_stats">%1$d memories · avg AI %2$d ms</string>
+    <string name="settings_version">Version 1.0-beta (Phase 4)</string>
+    <string name="beta_checkin_settings_title">Beta tester check-in</string>
+    <string name="beta_checkin_settings_subtitle">Send your name, email, and basic device info</string>
+    <string name="beta_checkin_settings_registered">Registered for beta check-ins</string>
+    <string name="beta_checkin_dialog_title">Beta tester info</string>
+    <string name="beta_checkin_dialog_body">This sends your name, email, app version, device model, Android version, locale, timezone, and a random install ID. It does not collect IMEI, phone number, serial, contacts, or hardware identifiers.</string>
+    <string name="beta_checkin_name_label">Name</string>
+    <string name="beta_checkin_email_label">Email</string>
+    <string name="beta_checkin_consent">I agree to send this beta check-in data.</string>
+    <string name="beta_checkin_send">Send</string>
+
+    <string name="cloud_audio_strategy_title">Cloud audio processing</string>
+    <string name="cloud_audio_strategy_description">How voice notes are sent to the cloud when cloud processing is on (Cloud First or Balanced with cloud fallback).</string>
+    <string name="cloud_audio_strategy_auto">Auto (recommended)</string>
+    <string name="cloud_audio_strategy_auto_description">Tries the fastest available method: Gemini multimodal first, then Groq transcription plus text analysis if needed.</string>
+    <string name="cloud_audio_strategy_gemini">Gemini multimodal</string>
+    <string name="cloud_audio_strategy_gemini_description">Sends audio directly to Gemini for transcription and analysis in one step. Often more accurate, usually slower.</string>
+    <string name="cloud_audio_strategy_fast_split">Fast split</string>
+    <string name="cloud_audio_strategy_fast_split_description">Groq Whisper transcription first, then separate text analysis. Often faster, two steps.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_subtitle">Your name, email, and photo inside Memory AI.</string>
+    <string name="profile_default_name">Memory AI</string>
+    <string name="profile_add_email">Add your email</string>
+    <string name="profile_change_photo">Change photo</string>
+    <string name="profile_name_label">Name</string>
+    <string name="profile_email_label">Email</string>
+    <string name="profile_save">Save profile</string>
+
+    <!-- People Hub F13 -->
+    <string name="people_hub_title">People Hub</string>
+    <string name="people_hub_subtitle">People mentioned in your memories</string>
+    <string name="people_hub_empty">No people detected yet. Add memories that mention names.</string>
+    <string name="people_memory_count">%1$d memories</string>
+    <string name="person_detail_memories_title">Related Memories</string>
+    <string name="person_detail_no_memories">No memories linked to this person.</string>
+
+    <!-- Assistant F12 -->
+    <string name="assistant_title">AI Assistant</string>
+    <string name="assistant_subtitle">Ask about your memories</string>
+    <string name="assistant_welcome_gemma">Hi! I\'m your Memory AI assistant powered by Gemma 4. Ask me anything about your memories or any topic!</string>
+    <string name="assistant_welcome_basic">Hi! I\'m your Memory AI assistant. Ask me anything about your memories or any topic!</string>
+    <string name="assistant_input_hint">Ask about your memories…</string>
+    <string name="assistant_send">Send</string>
+    <string name="assistant_thinking">Thinking…</string>
+    <string name="assistant_sources_label">Sources:</string>
+    <string name="assistant_search">Search memories</string>
+    <string name="assistant_voice_start">Voice input</string>
+    <string name="assistant_voice_stop">Stop listening</string>
+    <string name="assistant_attach_disabled">Attachments coming soon</string>
+    <string name="assistant_ai_avatar">Assistant</string>
+
+    <!-- Digests F16 -->
+    <string name="digests_title">Weekly Digests</string>
+    <string name="digests_subtitle">Auto-generated weekly summaries</string>
+    <string name="digests_empty">No digests yet. Tap the button to generate one.</string>
+    <string name="digests_generate">Generate digest</string>
+    <string name="digest_hero_title">Your Week in Memory</string>
+    <string name="digest_stats_total_memories">Total Memories</string>
+    <string name="digest_stats_pending_tasks">Pending Tasks</string>
+    <string name="digest_stats_ideas_captured">Ideas Captured</string>
+    <string name="digest_section_cognitive_patterns">Cognitive Patterns</string>
+    <string name="digest_section_weekly_highlights">Weekly Highlights</string>
+    <string name="digest_section_overview">Overview</string>
+    <string name="digest_earlier_weeks">Earlier weeks</string>
+    <string name="digest_generating">Generating your digest…</string>
+
+    <!-- Reports F19 -->
+    <string name="reports_title">Reports</string>
+    <string name="reports_subtitle">On-demand memory reports</string>
+    <string name="reports_empty">No reports yet. Generate one above.</string>
+    <string name="report_daily">Daily</string>
+    <string name="report_weekly">Weekly</string>
+    <string name="report_monthly">Monthly</string>
+
+    <!-- Bulk Import F22 -->
+    <string name="import_title">Bulk Import</string>
+    <string name="import_subtitle">Import text notes as memories</string>
+    <string name="import_description">Paste your notes below. They will be split into individual memories and analyzed by AI.</string>
+    <string name="import_separator_label">Split by:</string>
+    <string name="import_placeholder">Paste your notes here…</string>
+    <string name="import_preview">Preview: %1$d memories will be imported</string>
+    <string name="import_more">…and %1$d more</string>
+    <string name="import_button">Import %1$d memories</string>
+    <string name="import_success">Successfully imported %1$d memories!</string>
+
+    <!-- Photo Capture F18 -->
+    <string name="photo_capture_hint">Take a photo</string>
+    <string name="photo_memory_default">Photo memory captured</string>
+
+    <!-- Meeting Mode F21 -->
+    <string name="meeting_title">Meeting Mode</string>
+    <string name="meeting_subtitle">Extended recording with speaker detection</string>
+    <string name="meeting_start">Start Meeting</string>
+    <string name="meeting_stop">End Meeting</string>
+    <string name="meeting_recording">Recording…</string>
+    <string name="meeting_processing">Processing meeting…</string>
+    <string name="meeting_duration">Duration: %1$s</string>
+    <string name="meeting_chunks">%1$d segments captured</string>
+    <string name="meeting_live_transcript_placeholder">Live captions appear while you speak. Finished segments show above the current line.</string>
+    <string name="meeting_empty">No meetings recorded yet.</string>
+    <string name="meeting_hint">Tap Start to begin recording a meeting. Segments will be auto-detected.</string>
+
+    <!-- AI Status -->
+    <string name="ai_status_title">AI Status</string>
+    <string name="ai_status_subtitle">Manage AI models and status</string>
+    <string name="ai_status_models">Models</string>
+    <string name="ai_status_device">Device</string>
+    <string name="ai_status_quick_actions">Quick Actions</string>
+    <string name="ai_status_recent">Recent Processing</string>
+    <string name="ai_status_load">Load</string>
+    <string name="ai_status_unload">Unload</string>
+    <string name="ai_status_load_all">Load All</string>
+    <string name="ai_status_unload_all">Unload All</string>
+    <string name="ai_status_no_logs">No processing logs yet.</string>
+    <string name="ai_status_avg_inference">Average inference: %1$d ms</string>
+    <string name="ai_status_native_heap">Native Heap: %1$d MB</string>
+    <string name="ai_status_max_heap">Max Heap: %1$d MB</string>
+    <string name="ai_status_memory_class">Memory class: %1$d MB</string>
+    <string name="ai_status_loaded_in">Loaded in %1$d ms</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Memory AI Quick Capture</string>
+    <string name="widget_description">Quickly capture a memory</string>
+
+    <!-- Chain relationships -->
+    <string name="chain_related">Related</string>
+    <string name="chain_conflicts">Conflicts</string>
+    <string name="chain_updates">Updates</string>
+    <string name="chain_follows_up">Follow-up</string>
+    <string name="chain_pattern">Pattern</string>
+
+    <!-- Meeting permission -->
+    <string name="meeting_mic_permission_required">Microphone permission is required to record meetings. Please grant it in Settings.</string>
+
+    <!-- AI Status extra -->
+    <string name="ai_status_active_models">Active Models</string>
+    <string name="ai_status_whisper_models">Whisper Models (Speech-to-Text)</string>
+    <string name="ai_status_llm_models">LLM Models (Intelligence)</string>
+    <string name="ai_status_llm_description">The Gemma 4 model powers categorization, analysis, and the AI assistant.</string>
+    <string name="ai_status_device_ram">Device RAM: %1$d MB</string>
+    <string name="ai_status_downloaded">Downloaded (%1$s)</string>
+    <string name="ai_status_adb_hint">Load via ADB: adb push &lt;model&gt; /data/local/tmp/llm/</string>
+    <string name="ai_status_delete_title">Delete Model?</string>
+    <string name="ai_status_delete_message">Delete %1$s? You can download it again later.</string>
+    <string name="ai_status_active">ACTIVE</string>
+    <string name="ai_status_recommended">RECOMMENDED</string>
+    <string name="ai_status_ready">Ready</string>
+    <string name="ai_status_loading">Loading…</string>
+    <string name="ai_status_error">Error</string>
+    <string name="ai_status_not_found">Not found</string>
+    <string name="ai_status_download">Download (%1$s)</string>
+    <string name="ai_status_gemma_via_adb">Gemma loaded via ADB</string>
+    <string name="ai_status_recent_processing">Recent AI Processing</string>
+    <string name="ai_status_device_stats">Device Stats</string>
+    <string name="ai_status_ram_warning">⚠ Requires %1$d MB RAM (device has %2$d MB)</string>
+
+    <!-- Photo annotation -->
+    <string name="photo_annotation_title">Add a note (optional)</string>
+    <string name="photo_annotation_placeholder">Describe what\'s in the photo…</string>
+
+    <!-- Capture -->
+    <string name="capture_cancel">Cancel</string>
+    <string name="capture_recording">Recording…</string>
+    <string name="capture_error">Error</string>
+    <string name="capture_saved">Saved!</string>
+
+    <!-- Feed -->
+    <string name="feed_title">Memory AI</string>
+    <string name="feed_memory_count">%1$d memories</string>
+
+    <!-- Android shortcuts and assistant entrypoints -->
+    <string name="shortcut_voice_short">Voice</string>
+    <string name="shortcut_voice_long">Capture a voice memory</string>
+    <string name="shortcut_text_short">Text</string>
+    <string name="shortcut_text_long">Type a memory</string>
+    <string name="shortcut_photo_short">Photo</string>
+    <string name="shortcut_photo_long">Capture a photo memory</string>
+    <string name="shortcut_ask_short">Ask AI</string>
+    <string name="shortcut_ask_long">Ask Memory AI</string>
+    <string name="shortcut_disabled">This Memory AI shortcut is not available.</string>
+
+    <!-- Tasks (Action Items) F14 -->
+    <string name="tasks_title">Action Items</string>
+    <string name="tasks_subtitle">Your upcoming tasks and reminders.</string>
+    <string name="tasks_tab_open">Open</string>
+    <string name="tasks_tab_done">Done</string>
+    <string name="tasks_empty_open">No open tasks. Capture a voice note with actions to get started.</string>
+    <string name="tasks_empty_done">No completed tasks yet.</string>
+    <string name="tasks_overdue">Overdue</string>
+    <string name="tasks_today">Today</string>
+    <string name="tasks_tomorrow">Tomorrow</string>
+    <string name="tasks_this_week">This Week</string>
+    <string name="tasks_later">Later</string>
+    <string name="tasks_no_date">No Date</string>
+
+    <!-- Reminders F11 -->
+    <string name="reminders_subtitle">Stay on top of your cognitive captures.</string>
+    <string name="reminders_overdue">Overdue</string>
+    <string name="reminders_upcoming">Upcoming</string>
+    <string name="reminders_empty_overdue">Nothing overdue — well done!</string>
+    <string name="reminders_empty_upcoming">No upcoming reminders.</string>
+    <string name="reminders_snooze">Snooze</string>
+    <string name="reminders_mark_done">Done</string>
+    <string name="reminders_yesterday">Yesterday</string>
+
+    <!-- People Hub F12 -->
+    <string name="people_hub_search_hint">Search by name, relation, or context</string>
+    <string name="people_hub_close_circle">CLOSE CIRCLE</string>
+    <string name="people_hub_familiar_faces">FAMILIAR FACES</string>
+
+    <!-- Person Detail F13 -->
+    <string name="person_detail_preferences">Preferences</string>
+    <string name="person_detail_events">Events</string>
+    <string name="person_detail_pending">Pending</string>
+    <string name="person_detail_recent_memories">Recent Memories</string>
+    <string name="person_detail_no_preferences">No preferences recorded yet.</string>
+    <string name="person_detail_no_events">No events recorded yet.</string>
+    <string name="person_detail_no_pending">No pending actions.</string>
+</resources>

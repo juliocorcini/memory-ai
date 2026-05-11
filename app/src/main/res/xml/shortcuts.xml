@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="voice_capture"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_voice_short"
+        android:shortcutLongLabel="@string/shortcut_voice_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
+        <intent
+            android:action="com.memoryai.ACTION_VOICE_CAPTURE"
+            android:targetPackage="com.memoryai"
+            android:targetClass="com.memoryai.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="text_capture"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_text_short"
+        android:shortcutLongLabel="@string/shortcut_text_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
+        <intent
+            android:action="com.memoryai.ACTION_TEXT_CAPTURE"
+            android:targetPackage="com.memoryai"
+            android:targetClass="com.memoryai.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="photo_capture"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_photo_short"
+        android:shortcutLongLabel="@string/shortcut_photo_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
+        <intent
+            android:action="com.memoryai.ACTION_PHOTO_CAPTURE"
+            android:targetPackage="com.memoryai"
+            android:targetClass="com.memoryai.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="ask_memory_ai"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ask_short"
+        android:shortcutLongLabel="@string/shortcut_ask_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
+        <intent
+            android:action="com.memoryai.ACTION_OPEN_ASSISTANT"
+            android:targetPackage="com.memoryai"
+            android:targetClass="com.memoryai.MainActivity" />
+    </shortcut>
+</shortcuts>

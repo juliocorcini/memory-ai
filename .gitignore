@@ -1,0 +1,66 @@
+# Android / Kotlin
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+**/build/
+/captures
+.externalNativeBuild/
+.cxx/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Kotlin
+*.class
+*.jar
+*.war
+
+# Node (Cloudflare Workers backend)
+node_modules/
+dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+*.swp
+*~
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+full_log.txt
+gemma_logs.txt
+*_log.txt
+
+# Codex
+.codex/
+.codex
+
+# Cursor local archives and imported skill packs
+.cursor/docs/
+.cursor/tools/
+.cursor/skills/
+.cursor/agents/skills/
+
+# Debug/automation artifacts
+screenshot.png
+ui*.xml
+hs_err_pid*.log
+replay_pid*.log
+
+# ML models (large files — download at build/runtime)
+*.gguf
+*.bin
+*.tflite

@@ -1,0 +1,91 @@
+---
+alwaysApply: true
+---
+# Database Architecture Guidelines (Room / SQLite)
+
+## 1. Core Principles
+
+These principles guide all database decisions for the Memory AI Android project using Room (SQLite).
+
+1. Data integrity first — enforce constraints at the schema level
+2. Room is the only database access layer — no raw SQLiteDatabase in feature code
+3. Offline-first — the local database IS the primary data store
+4. Performance matters — minimize queries, use indices, prefer single transactions
+
+---
+
+## 2. Entity Modeling
+
+### 2.1 Integrity and Normalization
+- Normalize to eliminate redundancy; denormalize only for proven performance needs
+- Use foreign keys to enforce referential integrity
+- Define `onDelete` and `onUpdate` actions explicitly — never invent cascade that could wipe user memories
+
+### 2.2 Primary Keys
+- Prefer `TEXT` UUIDs (generated client-side) for sync-friendliness
+- Auto-increment integer PKs only when no sync requirement exists
+
+### 2.3 Avoiding NULLs
+- Prefer default values over nullable columns when the domain allows it
+- Use `@ColumnInfo(defaultValue = "...")` for Room entities
+
+### 2.4 N-to-N via Junction Tables
+- Always use explicit junction entities (e.g., `MemoryPeopleEntity`) for many-to-many relationships
+- Index both FK columns in junction tables
+
+---
+
+## 3. Query Strategy
+
+### 3.1 Suspend vs Flow
+- **Suspend** functions for one-shot queries (insert, update, delete, single fetch)
+- **Flow** for observable data that the UI reacts to (feed, search results, people list)
+
+### 3.2 Indices
+- Add `@Index` for every column used in WHERE, JOIN, or ORDER BY in hot paths
+- Composite indices for multi-column filters (e.g., `category + captured_at`)
+
+### 3.3 FTS5 (Full-Text Search)
+- Follow `DATABASE.md` for virtual table definitions and sync triggers
+- Keep FTS in sync with main table via triggers or `@Transaction` blocks
+
+### 3.4 Performance
+- Avoid `SELECT *` in hot paths — project only needed columns
+- Use `@Transaction` for multi-table operations
+- Batch inserts when processing multiple memories (e.g., stream splitting)
+
+---
+
+## 4. Migrations
+
+### 4.1 Rules
+- Every Room version bump MUST have an explicit `Migration(n, n+1)`
+- Test migrations with in-memory databases filled with sample rows
+- **Never** use `fallbackToDestructiveMigration` in release builds
+- Schema changes must be reflected in: entity classes, DAOs, mappers, and `DATABASE.md`
+
+### 4.2 Process
+1. Update entity class
+2. Write Migration object with explicit ALTER TABLE / CREATE TABLE
+3. Bump database version
+4. Write migration test
+5. Update `DATABASE.md` spec if schema changed
+
+---
+
+## 5. Type Converters
+
+- Centralize all type converters in `AppDatabase` via `@TypeConverters`
+- Standard converters: enums, `Instant` / timestamps, `List<String>` (JSON serialization)
+- Keep converters deterministic and tested
+
+---
+
+## 6. What We Avoid
+
+- Raw SQLiteDatabase access in feature code
+- String concatenation for query parameters (always use bind args)
+- Destructive migrations in release
+- Nullable columns when a sensible default exists
+- Heavy BLOB columns in frequently queried tables
+- Business logic in DAOs — keep them as pure data access

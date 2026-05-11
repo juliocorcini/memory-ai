@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Photo + Voice Annotation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#8f4700",
+                        "on-secondary-container": "#506873",
+                        "on-error-container": "#93000a",
+                        "background": "#fbf8ff",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-primary-fixed": "#00105c",
+                        "secondary-container": "#cde6f4",
+                        "on-surface": "#1a1b22",
+                        "on-background": "#1a1b22",
+                        "secondary": "#4a626d",
+                        "on-surface-variant": "#454652",
+                        "tertiary-fixed": "#ffdcc6",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fbf8ff",
+                        "secondary-fixed": "#cde6f4",
+                        "primary-fixed": "#dee0ff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ffc7a2",
+                        "surface-tint": "#4355b9",
+                        "surface-container": "#efedf6",
+                        "outline": "#757684",
+                        "inverse-primary": "#bac3ff",
+                        "primary-fixed-dim": "#bac3ff",
+                        "on-primary-container": "#cacfff",
+                        "inverse-on-surface": "#f2eff9",
+                        "inverse-surface": "#2f3037",
+                        "outline-variant": "#c5c5d4",
+                        "surface-container-low": "#f4f2fc",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "surface-container-high": "#e9e7f0",
+                        "primary-container": "#3f51b5",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dbd9e2",
+                        "on-secondary-fixed": "#051e28",
+                        "surface-variant": "#e3e1ea",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface": "#fbf8ff",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e3e1ea",
+                        "tertiary": "#6c3400",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "on-tertiary-fixed": "#301400",
+                        "primary": "#24389c",
+                        "on-tertiary-fixed-variant": "#713700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter-card": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "metadata": ["Manrope"],
+                        "display-memory": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-main": ["Manrope"],
+                        "body-secondary": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h2": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "h1": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "metadata": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-memory": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-main": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "body-secondary": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-main antialiased selection:bg-primary/20">
+<!-- Task Header (Suppressed standard nav for focus) -->
+<header class="flex justify-between items-center px-margin-page py-4 sticky top-0 z-50 bg-background/80 backdrop-blur-xl">
+<button aria-label="Cancel" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface">close</span>
+</button>
+<h1 class="font-h2 text-h2 text-on-surface">Details</h1>
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-4 py-2 rounded-full hover:bg-primary/90 transition-colors shadow-sm">
+            Save
+        </button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto px-margin-page pb-[200px] flex flex-col items-center">
+<!-- Image Preview Card -->
+<div class="w-full max-w-md relative aspect-[4/5] mt-stack-md rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-outline-variant/10">
+<img alt="Scanned item preview" class="w-full h-full object-cover" data-alt="Close up photo of a glossy cosmetic perfume bottle label slightly angled on a neutral surface with soft diffused lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOjrUX_dg5uTy3CirjUFWYiUCFxdpOYn7jSI5QKBhwLB5hWA3o55sXRps0-uv2UeJ0nLO8H8pjsMjqV6g24etEOg032RlvfsjvdSvkn-HwohycD40qYyWfN6rYxb5qLuB_-zwvutrYDggl9OFVUrtEpwiJk5xhtgo9iPw8fopTFzOTx6NKHuBpYC_ufug05gscKxXh98mI68A0KgelhFLh_LPpg8m7oJCMXtR7xsjlWLpStACKC492XSeaMp0R66R44ZZedFNHD43d"/>
+<!-- Subtle gradient to ensure text readability if overlaid, though we use a card below -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+</div>
+<!-- OCR Text Extraction Area (Glassmorphism Card overlapping image slightly) -->
+<div class="w-full max-w-sm relative z-10 -mt-8 bg-surface/90 backdrop-blur-2xl rounded-xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-white/40 group hover:border-primary/30 transition-colors cursor-text">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">text_snippet</span>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Extracted Text</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<!-- The Extracted Content -->
+<div class="font-display-memory text-display-memory text-on-surface tracking-tight outline-none" contenteditable="true" spellcheck="false">
+                Natura Perfume - $80
+            </div>
+</div>
+</main>
+<!-- Fixed Bottom Controls (Voice Annotation) -->
+<div class="fixed bottom-0 left-0 right-0 pt-8 pb-10 px-margin-page bg-gradient-to-t from-surface-container-low via-surface-container-low/95 to-transparent backdrop-blur-sm z-40 flex flex-col items-center gap-stack-lg border-t border-outline-variant/10">
+<!-- Voice Annotation Preview Bar -->
+<div class="w-full max-w-sm bg-surface-container-high/80 backdrop-blur-md rounded-full pl-2 pr-4 py-2 flex items-center gap-3 shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30">
+<button class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<!-- Simulated Audio Waveform -->
+<div class="flex-1 flex items-center justify-center gap-[3px] h-8 opacity-80">
+<div class="w-1 bg-primary rounded-full h-3"></div>
+<div class="w-1 bg-primary rounded-full h-5"></div>
+<div class="w-1 bg-primary rounded-full h-8"></div>
+<div class="w-1 bg-primary rounded-full h-4"></div>
+<div class="w-1 bg-primary rounded-full h-6"></div>
+<div class="w-1 bg-primary rounded-full h-2"></div>
+<div class="w-1 bg-primary rounded-full h-7"></div>
+<div class="w-1 bg-outline-variant rounded-full h-2"></div>
+<div class="w-1 bg-outline-variant rounded-full h-1"></div>
+<div class="w-1 bg-outline-variant rounded-full h-1"></div>
+<div class="w-1 bg-outline-variant rounded-full h-2"></div>
+</div>
+<span class="font-metadata text-metadata text-on-surface-variant font-medium shrink-0">0:04</span>
+<button class="text-on-surface-variant hover:text-error transition-colors shrink-0 ml-1">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<!-- Central Microphone Capture Button -->
+<div class="flex flex-col items-center justify-center pb-safe">
+<button class="relative w-[72px] h-[72px] rounded-full bg-primary flex items-center justify-center text-on-primary shadow-[0_12px_32px_rgba(36,56,156,0.35)] hover:scale-105 active:scale-95 transition-all duration-300 group z-50">
+<!-- Outer pulse ring effect (idle/ready state) -->
+<div class="absolute inset-0 rounded-full bg-primary/20 animate-ping opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-[32px] relative z-10" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-stack-sm uppercase tracking-widest opacity-60">Add Voice Note</span>
+</div>
+</div>
+</body></html>

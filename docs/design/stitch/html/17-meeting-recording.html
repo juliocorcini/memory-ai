@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meeting Mode - Memory Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-surface-variant": "#454652",
+                            "secondary": "#4a626d",
+                            "on-secondary-container": "#506873",
+                            "on-secondary": "#ffffff",
+                            "inverse-on-surface": "#f2eff9",
+                            "tertiary-container": "#8f4700",
+                            "surface-variant": "#e3e1ea",
+                            "surface-container-high": "#e9e7f0",
+                            "surface-container-highest": "#e3e1ea",
+                            "secondary-container": "#cde6f4",
+                            "surface-bright": "#fbf8ff",
+                            "primary-fixed-dim": "#bac3ff",
+                            "on-tertiary-container": "#ffc7a2",
+                            "primary": "#24389c",
+                            "surface": "#fbf8ff",
+                            "secondary-fixed-dim": "#b1cad7",
+                            "primary-fixed": "#dee0ff",
+                            "tertiary-fixed-dim": "#ffb784",
+                            "surface-container-low": "#f4f2fc",
+                            "inverse-surface": "#2f3037",
+                            "on-secondary-fixed": "#051e28",
+                            "tertiary": "#6c3400",
+                            "surface-container-lowest": "#ffffff",
+                            "outline": "#757684",
+                            "outline-variant": "#c5c5d4",
+                            "error": "#ba1a1a",
+                            "secondary-fixed": "#cde6f4",
+                            "on-background": "#1a1b22",
+                            "on-tertiary-fixed": "#301400",
+                            "on-primary": "#ffffff",
+                            "surface-tint": "#4355b9",
+                            "inverse-primary": "#bac3ff",
+                            "primary-container": "#3f51b5",
+                            "on-secondary-fixed-variant": "#334a55",
+                            "on-primary-fixed-variant": "#293ca0",
+                            "on-primary-fixed": "#00105c",
+                            "on-error": "#ffffff",
+                            "surface-dim": "#dbd9e2",
+                            "background": "#fbf8ff",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-tertiary-fixed-variant": "#713700",
+                            "on-primary-container": "#cacfff",
+                            "error-container": "#ffdad6",
+                            "on-tertiary": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "surface-container": "#efedf6",
+                            "on-surface": "#1a1b22"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "stack-lg": "32px",
+                            "gutter-card": "16px",
+                            "stack-sm": "8px",
+                            "stack-md": "16px",
+                            "unit": "4px",
+                            "margin-page": "24px"
+                    },
+                    "fontFamily": {
+                            "body-secondary": ["Manrope"],
+                            "metadata": ["Manrope"],
+                            "body-main": ["Manrope"],
+                            "h2": ["Manrope"],
+                            "display-memory": ["Manrope"],
+                            "h1": ["Manrope"],
+                            "label-caps": ["Manrope"]
+                    },
+                    "fontSize": {
+                            "body-secondary": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "metadata": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                            "body-main": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                            "h2": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+                            "display-memory": ["24px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                            "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pulse-ring {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.1); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-main min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation (Suppressed typical shell, customized for Meeting Mode) -->
+<header class="w-full px-6 py-4 flex justify-between items-center bg-[#F8F9FA]/80 backdrop-blur-lg border-none shadow-sm shadow-[0_4px_20px_rgba(0,0,0,0.05)] sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<span class="font-h1 text-h1 text-primary">Meeting Mode</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-error-container text-on-error-container rounded-full">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="font-metadata text-metadata font-bold tracking-wide">REC</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col px-margin-page py-stack-lg gap-stack-lg max-w-3xl mx-auto w-full pb-32">
+<!-- Timer Section -->
+<section class="flex flex-col items-center justify-center py-12 gap-stack-sm">
+<div class="relative flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-2xl scale-150 pulse-ring"></div>
+<div class="z-10 text-center">
+<h1 class="font-display-memory text-[64px] leading-none text-primary tracking-tighter">45:12</h1>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant mt-2">Marketing Sync Q3</p>
+</div>
+</div>
+</section>
+<!-- Live Transcript Preview -->
+<section class="flex flex-col gap-stack-md flex-grow">
+<div class="flex justify-between items-center">
+<h2 class="font-h2 text-h2 text-on-surface">Live Transcript</h2>
+<button class="flex items-center gap-1 text-primary font-metadata text-metadata hover:bg-primary-container/10 px-2 py-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">pause_circle</span>
+                    Pause
+                </button>
+</div>
+<div class="bg-surface-container/50 backdrop-blur-md rounded-xl p-gutter-card shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant/30 flex flex-col gap-stack-md overflow-hidden relative">
+<!-- Fade out top -->
+<div class="absolute top-0 left-0 right-0 h-12 bg-gradient-to-b from-surface-container/90 to-transparent z-10 pointer-events-none"></div>
+<div class="flex gap-4 opacity-50">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-metadata text-metadata flex-shrink-0">
+                        S
+                    </div>
+<div>
+<p class="font-metadata text-metadata text-on-surface-variant mb-1">Sarah (0:40:15)</p>
+<p class="font-body-main text-body-main text-on-surface">So we need to make sure the deliverables align with the new brand guidelines by next Tuesday.</p>
+</div>
+</div>
+<div class="flex gap-4 opacity-75">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-metadata text-metadata flex-shrink-0">
+                        J
+                    </div>
+<div>
+<p class="font-metadata text-metadata text-on-surface-variant mb-1">John (0:41:02)</p>
+<p class="font-body-main text-body-main text-on-surface">Agreed. I'll review the assets with the design team tomorrow morning.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-metadata text-metadata flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+<div>
+<p class="font-metadata text-metadata text-primary mb-1">You (0:42:10)</p>
+<p class="font-body-main text-body-main text-on-surface">Let's set up a quick review session before the final presentation. Does Thursday work for everyone?</p>
+<div class="flex gap-1 mt-2 items-center text-outline">
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+</div>
+</div>
+</div>
+<!-- Fade out bottom -->
+<div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-surface-container/90 to-transparent z-10 pointer-events-none"></div>
+</div>
+</section>
+<!-- Extracted Action Items Preview (Bento-style snippet) -->
+<section class="grid grid-cols-2 gap-stack-md">
+<div class="bg-secondary-container/20 border border-secondary-container rounded-xl p-gutter-card flex flex-col gap-2">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="font-metadata text-metadata">Detected Action</span>
+</div>
+<p class="font-body-secondary text-body-secondary text-on-surface">Review assets with design team tomorrow</p>
+<span class="text-xs text-on-surface-variant mt-auto">Assigned to: John</span>
+</div>
+<div class="bg-primary-container/10 border border-primary-container/20 rounded-xl p-gutter-card flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event</span>
+<span class="font-metadata text-metadata">Proposed Meeting</span>
+</div>
+<p class="font-body-secondary text-body-secondary text-on-surface">Quick review session on Thursday</p>
+</div>
+</section>
+</main>
+<!-- Persistent Bottom Action (End Meeting) -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background/90 to-transparent z-50 flex justify-center pb-8">
+<button class="bg-error text-on-error w-full max-w-md h-14 rounded-full flex items-center justify-center gap-2 font-h2 text-h2 shadow-lg shadow-error/20 hover:bg-error/90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stop_circle</span>
+            End Meeting
+        </button>
+</div>
+</body></html>

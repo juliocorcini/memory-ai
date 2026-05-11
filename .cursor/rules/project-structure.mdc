@@ -1,0 +1,172 @@
+---
+alwaysApply: true
+---
+# Memory AI — Project Structure
+
+**Purpose:** Canonical reference for AI agents navigating the Memory AI Android codebase. Enables finding any file, module, feature, or domain class instantly.
+
+---
+
+## 1. Overview
+
+Voice-first personal memory assistant — capture via microphone or keyboard, on-device understanding with **Gemma 4 (E2B/E4B)**, durable storage in **Room (15 tables)**, and a **Jetpack Compose** UI. 24 features (F01–F24).
+
+**Stack:** Kotlin 2.0+ · Jetpack Compose · Room · Hilt · WorkManager · Gemma 4 (LiteRT-LM) · Whisper.cpp · Stitch design system (see `docs/design/stitch/DESIGN-EXTRACTION.md`)
+
+**Build:** Gradle multi-module. Always edit `.kt` sources, never generated files.
+
+---
+
+## 2. Module Map
+
+```
+memory-ai/
+├── app/                          # Main application module (Activities, NavGraph, Hilt setup)
+├── core/
+│   ├── common/                   # Shared utilities, Result types, extensions, constants
+│   ├── database/                 # Room database, entities, DAOs, migrations, FTS5
+│   ├── datastore/                # User preferences (DataStore)
+│   ├── model/                    # Domain models (Memory, Person, Entity, ActionItem, etc.)
+│   ├── ml/                       # ML engine abstractions (GemmaEngine, WhisperTranscriber, EmbeddingEngine)
+│   └── network/                  # API client, DTOs (for Pro cloud features)
+├── features/
+│   ├── capture/                  # F01, F02, F03, F18: Voice, text, stream split, photo
+│   ├── feed/                     # Home screen: memory canvas/feed timeline
+│   ├── search/                   # F05, F10: Full-text + semantic search
+│   ├── calendar/                 # F08, F14: Internal calendar + smart reminders
+│   ├── assistant/                # F12: Conversational assistant
+│   ├── people/                   # F13: People Hub
+│   ├── digest/                   # F16: Weekly intelligence digest
+│   ├── settings/                 # App settings, export (F06), preferences
+│   ├── share/                    # F17: Share Intent receiver
+│   ├── meeting/                  # F21: Meeting mode recording + summary
+│   ├── report/                   # F19: On-demand reports
+│   ├── import/                   # F22: Bulk import processing
+│   └── widget/                   # F20: Android home screen widgets
+├── workers/                      # Cloudflare Workers (Pro backend — TypeScript)
+├── docs/spec/                    # All specification documents (15+ files)
+└── buildSrc/                     # Shared build configuration
+```
+
+---
+
+## 3. Package Structure (per feature module)
+
+```
+features/{feature}/
+├── data/
+│   ├── repository/               # RepositoryImpl (concrete)
+│   ├── source/                   # Data sources (local, remote, hardware)
+│   └── mapper/                   # DTO → Domain mappers
+├── domain/
+│   ├── model/                    # Feature-specific domain types
+│   ├── repository/               # Repository interface (port)
+│   └── usecase/                  # Use cases (single responsibility)
+├── ui/
+│   ├── {Feature}Screen.kt       # Main composable
+│   ├── {Feature}ViewModel.kt    # State management
+│   ├── {Feature}UiState.kt      # UI state sealed class
+│   └── components/               # Feature-specific composables
+└── di/
+    └── {Feature}Module.kt       # Hilt bindings
+```
+
+---
+
+## 4. Key Entry Points
+
+| File | Purpose |
+|------|---------|
+| `app/.../MemoryAiApp.kt` | `@HiltAndroidApp` application class |
+| `app/.../MainActivity.kt` | Single activity, Compose NavHost |
+| `app/.../CaptureActivity.kt` | Launched from app shortcut (voice capture) |
+| `app/.../navigation/AppNavGraph.kt` | All routes and navigation logic |
+| `core/database/AppDatabase.kt` | Room database (15 tables) |
+| `core/ml/GemmaEngine.kt` | Gemma 4 LLM inference |
+| `core/ml/WhisperTranscriber.kt` | Whisper.cpp STT for >30s audio |
+| `core/ml/EmbeddingEngine.kt` | Semantic embedding generation |
+| `core/ml/ModelManager.kt` | Model download + verification |
+| `res/xml/shortcuts.xml` | Android App Shortcuts definitions |
+
+---
+
+## 5. AI Processing Pipeline (WorkManager)
+
+Canonical chain from `ARCHITECTURE.md` §4.2:
+
+```
+Voice/Text → UnifiedAnalysisWorker → StoreResultsWorker → EmbeddingWorker → ChainDetectionWorker
+```
+
+| Worker | Responsibility |
+|--------|---------------|
+| `UnifiedAnalysisWorker` | Receives raw audio/text. ≤30s: Gemma 4 native audio input. >30s: Whisper.cpp STT → text → Gemma 4. Then: split, categorize, NER, dates, meaning, actions — all in one inference call |
+| `StoreResultsWorker` | Persist to Room: entities, people, actions, timeline |
+| `EmbeddingWorker` | EmbeddingGemma: semantic search vector |
+| `ChainDetectionWorker` | Detect memory connections + conflicts |
+
+---
+
+## 6. Data Flow
+
+```
+[Capture UI] → [AudioRecorder / TextInput]
+    → [WorkManager chain]
+        → [Gemma 4 / Whisper.cpp] → [Room DB + FTS5 + Embeddings]
+            → [Feed UI / Search / Calendar / People Hub]
+```
+
+---
+
+## 7. Specification Documents (docs/spec/)
+
+| Document | Role |
+|----------|------|
+| `SOURCE-OF-TRUTH.md` | **CANONICAL** — feature map, status, constraints |
+| `AI-CONTRACT.md` | Data contracts (Kotlin ↔ JSON) |
+| `AI-PIPELINE.md` | All AI prompts and processing flows |
+| `PRODUCT-SPEC.md` | Feature definitions F01–F24 |
+| `DATABASE.md` | 15 Room entities, keys, indexes |
+| `CLASS-DIAGRAM.md` | Domain models, repos, workers |
+| `USE-CASES.md` | 138 use cases |
+| `PHASES.md` | Build order and phase entry/exit |
+| `TEST-FIXTURES.md` | Ground truth for AI pipeline tests |
+| `ARCHITECTURE.md` | System context, tech stack, constraints |
+| `IMPLEMENTATION-GUIDE.md` | Autonomous phase prompts |
+| `PROJECT-STRUCTURE.md` | Complete file/folder layout |
+| `UX-FLOWS.md` | Screen definitions |
+| `COST-ANALYSIS.md` | Per-feature cost breakdown |
+| `PERSONAS.md` | 5 user personas |
+| `MARKETING.md` | Go-to-market strategy |
+
+### Visual Design (docs/design/stitch/)
+
+| Document | Role |
+|----------|------|
+| `DESIGN-EXTRACTION.md` | **VISUAL SOURCE OF TRUTH** — colors, typography, spacing, component specs extracted from Stitch HTML |
+| `html/*.html` | 23 Stitch wireframe files |
+| `png/*.png` | 23 rendered screenshots |
+| `MANIFEST.md` | Screen-to-file mapping |
+
+---
+
+## 8. Pattern Guide — How to Find Things
+
+| Task | Where to Look |
+|------|---------------|
+| Any feature | `features/{feature}/` module |
+| Domain model | `core/model/` |
+| Database entity/DAO | `core/database/entity/` and `core/database/dao/` |
+| AI processing | `core/ml/` + `features/*/ai/` |
+| Background job | `core/worker/` |
+| Navigation route | `app/.../navigation/AppNavGraph.kt` |
+| UI composable | `features/{feature}/ui/` |
+| DI binding | `features/{feature}/di/` or `app/.../di/` |
+| Feature spec | `docs/spec/PRODUCT-SPEC.md` → feature ID |
+| Use case | `docs/spec/USE-CASES.md` → UC-ID |
+| AI prompt/contract | `docs/spec/AI-CONTRACT.md` + `AI-PIPELINE.md` |
+| Database schema | `docs/spec/DATABASE.md` |
+
+---
+
+Updated: 2026-04-25

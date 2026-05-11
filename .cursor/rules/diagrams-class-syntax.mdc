@@ -1,0 +1,146 @@
+---
+description: "Mermaid class diagram notation for `.cursor/docs/diagrams`: simple classDiagram syntax, relationship conventions, naming rules, simplicity principles, INDEX. Use for Matheus or any agent editing class diagram sources."
+globs: .cursor/docs/diagrams/**
+alwaysApply: false
+---
+
+# Diagrams — Class Diagram Notation
+
+Applies under **`.cursor/docs/diagrams/`**. Hub: **`.cursor/docs/INDEX.md`** → **`diagrams/INDEX.md`**. Do not guess filenames; update **`diagrams/INDEX.md`** when adding exports.
+
+**Prerequisites:** Read **`.cursor/rules/software-engineering-guidelines.mdc`** before creating diagrams — apply separation of responsibilities, single responsibility, orchestration pattern, and composition-over-inheritance principles when designing classes.
+
+## Folders
+
+| Path | Role |
+|------|------|
+| **`raw/`** | Source: **`YYYY-MM-DD-class-*.mmd`** |
+| **`exported/`** | **`mmdc` output** (PNG; optional SVG/PDF) |
+
+## Diagram type
+
+Always use **`classDiagram`** — never `flowchart` or other chart types for class diagrams.
+
+## Design principles
+
+### Simplicity first
+
+Use the **smallest number of classes** that cleanly separates responsibilities. A simple feature (3-6 use cases in Isabela's diagram) should typically produce **3-5 concrete classes** — not 7+ classes with interfaces and adapters. Every class must justify its existence — if two classes always change together and share the same responsibility, merge them. If a dev looks at the diagram and feels it is more complex than the feature itself, you over-engineered it.
+
+### Composition over deep inheritance
+
+Prefer composition and dependency injection over inheritance hierarchies deeper than two levels. When inheritance fits naturally (e.g., a true "is-a" relationship), use it — but default to composition.
+
+### Single responsibility
+
+Each class should have one clear reason to change. Use Isabela's Quadros to understand the system's responsibilities, but do not assume a 1:1 mapping. Multiple Quadros may relate to the same responsibility and belong in one class; a single Quadro may contain logic that spans separate classes. Group by responsibility, not by Quadro.
+
+### Default to concrete classes — no unnecessary abstractions
+
+The default is **plain concrete classes**. Do not introduce interfaces, adapters, abstract classes, or enums unless the plan **explicitly requires** them (e.g., Sofia's plan states that multiple implementations exist or a dependency must be swappable).
+
+- **Interfaces:** only when the plan explicitly names multiple implementations or a swappable dependency.
+- **Enums:** only when the plan explicitly defines a closed set of values that will be used across multiple classes.
+- **Adapters / abstract classes:** only when the plan explicitly requires an abstraction layer.
+
+A simple feature should produce a simple diagram. If the diagram has more abstractions than concrete classes, it is over-engineered. When in doubt, use a concrete class.
+
+### Reuse existing classes
+
+Before designing new classes, check `diagrams/INDEX.md` for previous class diagrams (`*class-*.mmd`). If a class from a prior diagram covers the same responsibility, reuse it — include it in the new diagram and note it as an existing dependency rather than creating a duplicate. This keeps the class landscape consistent across features.
+
+### Avoid god objects
+
+No class should accumulate many unrelated responsibilities. If a class has more than ~5 public methods touching different concerns, split it.
+
+## Mermaid `classDiagram` syntax
+
+### Class definition
+
+```
+class ClassName {
+    +publicAttr type
+    -privateAttr type
+    #protectedAttr type
+    +publicMethod(param type) returnType
+    -privateMethod() void
+}
+```
+
+- Include **visibility markers** (`+`, `-`, `#`) when they clarify the design intent.
+- Include **parameter types and return types** on methods.
+- Skip trivial getters, setters, and constructor boilerplate — only show methods that represent meaningful behavior.
+
+### Annotations
+
+Use annotations to mark interfaces and enums:
+
+```
+class IStorageAdapter {
+    <<interface>>
+    +upload(file File, bucket string) string
+    +delete(key string) void
+}
+
+class Gender {
+    <<enumeration>>
+    MALE
+    FEMALE
+}
+```
+
+### Relationships
+
+| Arrow | Meaning | When to use |
+|-------|---------|-------------|
+| `A --> B` | Dependency | A uses B (calls a method, receives as param) |
+| `A *-- B` | Composition | A owns B; B cannot exist without A |
+| `A o-- B` | Aggregation | A has B; B can exist independently |
+| `A <\|-- B` | Inheritance | B extends A |
+| `A ..\|> B` | Implementation | A implements interface B |
+
+### Relationship labels
+
+Every arrow **must** have a descriptive label explaining the purpose of the relationship:
+
+```
+SubmitController --> FormValidator : valida campos
+PersistenceService --> IStorageAdapter : faz upload
+CloudStorageService ..|> IStorageAdapter : implementa
+```
+
+### Naming conventions
+
+- **Classes:** PascalCase, descriptive (e.g., `PhotoUploadService`, `FormValidator`)
+- **Methods:** camelCase (e.g., `processSubmit`, `validate`)
+- **Attributes:** camelCase (e.g., `photoRef`, `bucketName`)
+- Class names should relate recognizably to the responsibilities visible in Isabela's diagrams — a dev reading both diagrams should see the correspondence, even when multiple Quadros map to one class.
+
+## File naming
+
+Use the **`class-`** prefix after the date, followed by the feature name:
+
+```
+raw/YYYY-MM-DD-class-nome.mmd
+exported/YYYY-MM-DD-class-nome.png
+```
+
+Example:
+
+```
+raw/2026-04-10-class-feature-cadastro.mmd
+exported/2026-04-10-class-feature-cadastro.png
+```
+
+## Export
+
+Follow the same rules as **`diagrams-mermaid-export.mdc`** (Docker or npx with `mermaid-config.json`). Class diagrams tend to be wider than tall — adjust **`-w`** and **`-H`** accordingly (prefer **`-w 4200 -H 3000`** as starting point; increase if clipped).
+
+## INDEX
+
+- **One table row per** **`exported/*.png`**. Summary: **`raw/`** file, **`../plans/…`** link, list of classes in the diagram.
+
+## Related rules
+
+- Molecular architecture diagrams → **`diagrams-mermaid-syntax.mdc`** (Isabela)
+- PNG generation → **`diagrams-mermaid-export.mdc`**

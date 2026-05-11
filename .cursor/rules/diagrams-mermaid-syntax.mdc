@@ -1,0 +1,160 @@
+---
+description: "Mermaid functional molecular architecture diagram notation for `.cursor/docs/diagrams`: vibrant colored circles per use case, white action boxes, gateway decisions, black End nodes, vertical layout, Sofia basename pairing, INDEX. Use for Isabela or any agent editing diagram sources."
+globs: .cursor/docs/diagrams/**
+alwaysApply: false
+---
+
+# Diagrams — Functional Molecular Architecture
+
+Applies under **`.cursor/docs/diagrams/`**. Hub: **`.cursor/docs/INDEX.md`** → **`diagrams/INDEX.md`**. Do not guess filenames; update **`diagrams/INDEX.md`** when adding exports.
+
+**Reference prototype:** **`raw/prototype-timer-usecase-activity.mmd`** — study this file before creating any new diagram.
+
+**Prerequisites:** Read **`.cursor/rules/software-engineering-guidelines.mdc`** before creating diagrams — apply separation of responsibilities, single responsibility, and orchestration principles when decomposing use cases.
+
+## Folders
+
+| Path | Role |
+|------|------|
+| **`raw/`** | Source: **`*.mmd`** (preferred) or **`*.md`** with fenced charts |
+| **`exported/`** | **`mmdc` output** (PNG; optional SVG/PDF) |
+
+## Diagram style: Functional Molecular Architecture
+
+Each diagram combines **use-case identification** with **activity flows**. The goal is to show **what the system does** from a **system perspective** — never frame actions as user activities.
+
+## Diagram principles
+
+### System perspective — not user perspective
+
+Each use case represents a **system function**, not a user interaction. Do not model UI behavior or screens.
+
+- **Correct:** "valida campos do formulário", "persiste dados no DB", "envia socket para usuários"
+- **Wrong:** "clica botão submit", "seleciona arquivo", "alterna switch"
+
+All actions describe **system behavior**: what the system validates, processes, persists, sends, transforms, etc.
+
+### Single responsibility per use case
+
+Each use case (Quadro) must have a **single, clear responsibility** — like a "soldier" with one mission. Avoid combining multiple responsibilities into one use case, unless it is an **orchestrator**.
+
+When a behavior varies only by argument (e.g. upload to bucket X vs bucket Y), use a **single abstract use case** that receives the variation as a parameter — do not create separate use cases for each variant, and do not use gateways to branch between variants inside the use case. The orchestrator above points to the same use case and the edge labels indicate the context.
+
+Prefer splitting into smaller use cases when needed. Follow the orchestration pattern from the software engineering guidelines — an orchestrator use case can call other use cases but should not contain heavy logic itself.
+
+### Avoid unnecessary conditionals
+
+- Prefer **data-driven flows** when possible
+- Represent decision points (gateways) **only when strictly necessary**
+- When the difference is just a parameter, use a single use case with edge labels — not a gateway
+
+### Reuse use cases
+
+- Reuse existing use cases when applicable — the same colored circle can appear in multiple Quadros
+- Do not duplicate logic across diagrams
+- If a use case affects multiple parts of the system, highlight dependencies and ask for confirmation before proceeding
+
+## Shapes
+
+| Shape | Meaning | Style |
+|-------|---------|-------|
+| **Circle `(( ))`** | Use case — the start of a flow. Named with the use-case description. | Vibrant fill, white text, `stroke-width:2px` |
+| **Stadium `([ ])`** | Action box — an activity step within a use case. | White fill `#FFFFFF`, dark border `#616161`, dark text `#212121`, rounded corners `rx:10,ry:10` |
+| **Diamond `{ }`** | Gateway — routing symbol only. **Always empty.** Preceded by an action box that contains the question. Conditions go on edge labels. | White fill `#FFFFFF`, dark border `#616161`, dark text `#212121` |
+| **Circle `((End))`** | End node — terminates a flow. | Black fill `#212121`, white text |
+
+## Gateway decisions
+
+Gateways use a **two-node pattern**: an **action box with the question** followed by an **empty diamond** that routes:
+
+```
+q2_A2([foto é válida?]):::action --> q2_D{ }:::decision
+q2_D -->|sim| q2_A3([atualiza preview]):::action
+q2_D -->|não| q2_A4([retorna erro]):::action
+```
+
+**Never** put text inside the diamond. The question is always in the action box before the gateway.
+
+## No generic Start node
+
+The **use-case circle itself is the start** of the flow. Do **not** add a separate `([Start])` terminal node. The colored circle with the use-case name is the first node in each Quadro.
+
+## Line breaks in node labels
+
+To break text across lines inside a node, use `<br/>` instead of `\n`. The `\n` escape can render literally in some Mermaid versions. Always use `<br/>`:
+
+```
+q1_UC((Upload<br/>de foto)):::uc_uploadFoto
+q2_A1([valida tipo<br/>e tamanho]):::action
+```
+
+## Color palette — vibrant, well-differentiated
+
+Each use case gets a **unique `classDef`** with vibrant fill and white text (`color:#ffffff`). Choose colors that are visually distinct from each other. Example palette:
+
+```
+classDef uc_example1  fill:#FFB74D,stroke:#E65100,color:#ffffff,stroke-width:2px
+classDef uc_example2  fill:#F48FB1,stroke:#C2185B,color:#ffffff,stroke-width:2px
+classDef uc_example3  fill:#80CBC4,stroke:#00695C,color:#ffffff,stroke-width:2px
+classDef uc_example4  fill:#64B5F6,stroke:#1565C0,color:#ffffff,stroke-width:2px
+classDef uc_example5  fill:#B39DDB,stroke:#4527A0,color:#ffffff,stroke-width:2px
+classDef uc_example6  fill:#E57373,stroke:#B71C1C,color:#ffffff,stroke-width:2px
+classDef uc_example7  fill:#4DD0E1,stroke:#00838F,color:#ffffff,stroke-width:2px
+classDef uc_example8  fill:#7E57C2,stroke:#311B92,color:#ffffff,stroke-width:2px
+classDef uc_example9  fill:#66BB6A,stroke:#2E7D32,color:#ffffff,stroke-width:2px
+classDef uc_example10 fill:#FF8A65,stroke:#BF360C,color:#ffffff,stroke-width:2px
+classDef uc_example11 fill:#9E9E9E,stroke:#424242,color:#ffffff,stroke-width:2px
+classDef uc_example12 fill:#CE93D8,stroke:#6A1B9A,color:#ffffff,stroke-width:2px
+classDef uc_example13 fill:#FFD54F,stroke:#F57F17,color:#212121,stroke-width:2px
+classDef uc_example14 fill:#EF5350,stroke:#B71C1C,color:#ffffff,stroke-width:2px
+classDef uc_example15 fill:#42A5F5,stroke:#0D47A1,color:#ffffff,stroke-width:2px
+```
+
+Name each `classDef` after its use case (e.g. `uc_criaPopup`, `uc_startClick`) — not generic `o_core`, `l_core`.
+
+## Shared classes
+
+```
+classDef action   fill:#FFFFFF,stroke:#616161,color:#212121,stroke-width:2px
+classDef endNode  fill:#212121,stroke:#000000,color:#ffffff,stroke-width:2px
+classDef decision fill:#FFFFFF,stroke:#616161,color:#212121,stroke-width:2px
+```
+
+## One Quadro per use case
+
+Each Quadro is a **`subgraph`** that describes one use case with a single responsibility:
+
+1. **Title:** `subgraph Q1["Quadro 1 · Use case name"]`
+2. **Direction:** `direction LR` inside each Quadro.
+3. **First node:** the colored use-case circle `((Use case name)):::uc_name`.
+4. **Activity:** action boxes `([action description]):::action` with `style nodeId rx:10,ry:10`.
+5. **Decisions:** action box with the question → empty gateway diamond `{ }:::decision` → edge labels with conditions.
+6. **End:** `((End)):::endNode`.
+
+### Use case calling another use case
+
+When a use case invokes another, place the **other use case's colored circle** (with its own `classDef`) inline in the flow. This visually shows the dependency with the correct color identity:
+
+```
+q6_A2([valida type]):::action --> q6_REF((Enviar<br/>startTimer)):::uc_enviarStart
+```
+
+## Vertical layout — one Quadro per row
+
+1. Outer chart: **`flowchart TB`**.
+2. Each Quadro inside its own **row subgraph**: `subgraph rowN[" "]` with `direction LR`.
+3. **Invisible links** between Quadro subgraphs to force vertical stacking: `Q1 ~~~ Q2` (after all `end` statements).
+4. **Hide row wrappers:** `style rowN fill:transparent,stroke:none` for each row.
+
+## One PNG per plan (default)
+
+- Use the **`molecular-`** prefix after the date: **`raw/YYYY-MM-DD-molecular-nome.mmd`** + **`exported/YYYY-MM-DD-molecular-nome.png`**.
+- **Unique node IDs** across file — prefix with Quadro number (e.g. `q1_`, `q2_`, `qws_`).
+
+## INDEX
+
+- **One table row per** **`exported/*.png`**. Summary: **`raw/`** file, **`../plans/…`** link, list of use cases (Quadros) in the diagram.
+
+## Related rule
+
+PNG generation → **`diagrams-mermaid-export.mdc`**.

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "buildCommand": "",
+  "installCommand": "npm install",
+  "framework": null,
+  "functions": {
+    "api/analyze-memory.ts": { "memory": 1024, "maxDuration": 30 },
+    "api/chat.ts": { "memory": 1024, "maxDuration": 30 },
+    "api/transcribe.ts": { "memory": 1024, "maxDuration": 60 },
+    "api/health.ts": { "memory": 128, "maxDuration": 5 }
+  }
+}

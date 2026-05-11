@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory AI - Capture Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1a1b22",
+                        "primary-container": "#3f51b5",
+                        "surface": "#fbf8ff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#8f4700",
+                        "primary-fixed-dim": "#bac3ff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "tertiary": "#6c3400",
+                        "surface-container-high": "#e9e7f0",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-tertiary-container": "#ffc7a2",
+                        "surface-bright": "#fbf8ff",
+                        "outline-variant": "#c5c5d4",
+                        "inverse-primary": "#bac3ff",
+                        "on-secondary-fixed": "#051e28",
+                        "secondary": "#4a626d",
+                        "surface-container": "#efedf6",
+                        "secondary-fixed": "#cde6f4",
+                        "background": "#fbf8ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "inverse-surface": "#2f3037",
+                        "outline": "#757684",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-variant": "#e3e1ea",
+                        "on-secondary-container": "#506873",
+                        "on-primary-container": "#cacfff",
+                        "surface-tint": "#4355b9",
+                        "primary-fixed": "#dee0ff",
+                        "inverse-on-surface": "#f2eff9",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#454652",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1b22",
+                        "on-primary-fixed": "#00105c",
+                        "surface-container-highest": "#e3e1ea",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f4f2fc",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dbd9e2",
+                        "primary": "#24389c",
+                        "secondary-container": "#cde6f4",
+                        "on-tertiary-fixed": "#301400",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "unit": "4px",
+                        "gutter-card": "16px",
+                        "margin-page": "24px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Manrope"],
+                        "body-main": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "display-memory": ["Manrope"],
+                        "metadata": ["Manrope"],
+                        "body-secondary": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h2": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-main": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-memory": ["24px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "metadata": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-secondary": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative font-body-main antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Top Navigation (Shared Component) -->
+<header class="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl shadow-none docked full-width top-0 z-40 fixed w-full">
+<div class="flex justify-between items-center w-full px-6 h-16 max-w-3xl mx-auto">
+<!-- Leading Avatar -->
+<button class="w-8 h-8 rounded-full overflow-hidden hover:opacity-80 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary-container ring-offset-2 ring-offset-background">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a young woman with natural makeup, soft lighting, professional headshot style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjaC-QPWctUX_O7DFvaJ27MMuS3wCg51lVfpH3f67PLBIUzqCFviocr2OMbxhVZFqzvSnYx6e6pwnP7S_jyfjWCnzDT8IqaouwVAVeOhzqoh8E1jeCTHNhfo__1SDUgJIMicIH6X3B0DWXTrw4nsfJMQWtv0Ac183ZAz5T46OktM-o7MDU8clE5BvbnkJ_gKhq_2MFjBluSD6nwRq0ogi2_kiaR3mKFS6dxrF0ObhER_sCOfjdz_S3F0nHKHWGZWwq7MHVJFDfZwDN"/>
+</button>
+<!-- Headline -->
+<h1 class="font-manrope font-extrabold tracking-tight text-indigo-700 dark:text-indigo-300 text-lg">Memory AI</h1>
+<!-- Trailing Icon -->
+<button class="text-slate-400 dark:text-slate-500 hover:opacity-80 transition-opacity p-2 rounded-full focus:outline-none focus:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-margin-page max-w-3xl mx-auto relative z-10 transition-all duration-300">
+<!-- Daily Insight Section -->
+<section class="mb-stack-lg">
+<h2 class="font-h1 text-h1 text-on-surface mb-stack-md">Daily Insight</h2>
+<div class="bg-white/80 backdrop-blur-2xl rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-variant/50 relative overflow-hidden group hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300">
+<!-- Decorative gradient blob -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl group-hover:bg-primary-container/20 transition-colors duration-500"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div>
+<p class="font-body-main text-body-main text-on-surface-variant mb-2">You've been focused on <strong class="text-on-surface font-semibold">"Project Phoenix"</strong> this week. Your notes suggest you're nearing a breakthrough on the architecture phase.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="px-2.5 py-1 rounded-md bg-secondary-container/50 text-on-secondary-container font-metadata text-metadata">Work</span>
+<span class="px-2.5 py-1 rounded-md bg-tertiary-container/20 text-tertiary font-metadata text-metadata">Insights</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Access Bento Grid -->
+<section class="mb-stack-lg">
+<h2 class="font-h1 text-h1 text-on-surface mb-stack-md">Quick Access</h2>
+<div class="grid grid-cols-2 gap-gutter-card">
+<!-- Card 1 -->
+<button class="bg-white/80 backdrop-blur-xl rounded-2xl p-5 shadow-[0_4px_15px_rgba(0,0,0,0.03)] border border-surface-variant/40 flex flex-col items-start text-left hover:-translate-y-1 transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-primary-container">
+<div class="w-8 h-8 rounded-lg bg-surface-variant flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<h3 class="font-h2 text-h2 text-on-surface mb-1">Saved Links</h3>
+<p class="font-metadata text-metadata text-outline">12 unread</p>
+</button>
+<!-- Card 2 -->
+<button class="bg-white/80 backdrop-blur-xl rounded-2xl p-5 shadow-[0_4px_15px_rgba(0,0,0,0.03)] border border-surface-variant/40 flex flex-col items-start text-left hover:-translate-y-1 transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-primary-container">
+<div class="w-8 h-8 rounded-lg bg-surface-variant flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<h3 class="font-h2 text-h2 text-on-surface mb-1">Drafts</h3>
+<p class="font-metadata text-metadata text-outline">4 active</p>
+</button>
+</div>
+</section>
+<!-- Recent Flow List -->
+<section>
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-h1 text-h1 text-on-surface">Recent Flow</h2>
+<button class="font-metadata text-metadata text-primary hover:text-primary-container transition-colors focus:outline-none focus:underline">View All</button>
+</div>
+<div class="space-y-stack-sm">
+<!-- Item 1 -->
+<div class="bg-surface/50 backdrop-blur-md rounded-xl p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors duration-200 cursor-pointer">
+<div class="w-2 h-10 bg-primary-container rounded-full shrink-0"></div>
+<div class="flex-grow">
+<h4 class="font-h2 text-h2 text-on-surface truncate">Meeting notes with Sarah</h4>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant truncate">Discussed Q3 deliverables and timeline...</p>
+</div>
+<span class="font-metadata text-metadata text-outline whitespace-nowrap">2h ago</span>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface/50 backdrop-blur-md rounded-xl p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors duration-200 cursor-pointer">
+<div class="w-2 h-10 bg-tertiary rounded-full shrink-0"></div>
+<div class="flex-grow">
+<h4 class="font-h2 text-h2 text-on-surface truncate">Grocery List</h4>
+<p class="font-body-secondary text-body-secondary text-on-surface-variant truncate">Almond milk, eggs, spinach, avocados...</p>
+</div>
+<span class="font-metadata text-metadata text-outline whitespace-nowrap">Yesterday</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Overlay for Capture Mode -->
+<div aria-hidden="true" class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-40 transition-opacity duration-300"></div>
+<!-- Expanded Bottom Navigation Bar (Capture Mode) -->
+<nav class="fixed bottom-6 left-6 right-6 rounded-[32px] h-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl shadow-[0_16px_40px_rgba(0,0,0,0.2)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)] z-50 flex justify-between items-center px-8 pb-0 max-w-xl mx-auto border border-white/20">
+<!-- Text Capture (Left) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full focus:outline-none focus:bg-surface-container group">
+<span class="material-symbols-outlined text-[28px] group-hover:scale-110 transition-transform duration-200" style="font-variation-settings: 'FILL' 0;">keyboard</span>
+<span class="font-label-caps text-[10px] mt-1 opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-4">Text</span>
+</button>
+<!-- Central Microphone Capture (Expanded/Active State) -->
+<button class="flex items-center justify-center bg-primary text-white rounded-full w-20 h-20 -translate-y-8 shadow-[0_8px_24px_rgba(36,56,156,0.4)] hover:bg-primary-container hover:scale-105 transition-all duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-primary-fixed relative group">
+<!-- Pulsing ring effect for active state -->
+<div class="absolute inset-0 rounded-full border-2 border-primary-container opacity-50 animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<!-- Photo Capture (Right) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full focus:outline-none focus:bg-surface-container group">
+<span class="material-symbols-outlined text-[28px] group-hover:scale-110 transition-transform duration-200" style="font-variation-settings: 'FILL' 0;">photo_camera</span>
+<span class="font-label-caps text-[10px] mt-1 opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-4">Photo</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,6 @@
+---
+alwaysApply: false
+---
+# Shared Submodule Edit Target
+
+> **NOTE:** This rule was inherited from the GoBrunch Director workspace and applied to the `gobrunch_modules` shared submodule. It is **not applicable** to the Memory AI project and is retained only as reference.

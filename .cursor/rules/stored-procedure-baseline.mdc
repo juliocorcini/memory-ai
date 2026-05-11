@@ -1,0 +1,6 @@
+---
+alwaysApply: false
+---
+# Stored Procedure Baseline
+
+> **NOTE:** This rule was inherited from the GoBrunch Director workspace and applies to MSSQL stored procedure design. Memory AI uses **Room (SQLite)** — see `room-patterns.mdc` and `database-architecture-guidelines.mdc` for this project's database rules. This file is retained as reference only and is **not applied** to the Memory AI project.

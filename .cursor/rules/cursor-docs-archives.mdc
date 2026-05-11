@@ -1,0 +1,23 @@
+---
+description: "Discover and maintain archived markdown under .cursor/docs via INDEX.md; index-first navigation for all agents (no guessing filenames)."
+alwaysApply: true
+---
+
+# `.cursor/docs` — index-first archives
+
+When you need information from archived content under **`.cursor/docs/`** (markdown archives, resource folders, or diagrams):
+
+1. Read **`.cursor/docs/INDEX.md`** to see which subfolder applies (`plans/`, `reports/`, `scopes/`, `resources/`, `diagrams/`, or any future folder listed there).
+2. Open that subfolder’s **`INDEX.md`**:
+   - For `plans/`, `reports/`, and `scopes/`: use **Summary** and **Keywords** to pick the right file.
+   - For `resources/`: treat it as an archive guide (folder format + usage), then use the described naming convention.
+3. Do **not** guess archive filenames or rely on blind directory search instead of the indexes/guides.
+
+When you **create** new docs content in a subfolder, update that subfolder’s **`INDEX.md`** per the instructions in the hub. If you add a **new** subfolder under `docs/`, add its **`INDEX.md`** and register it in **`.cursor/docs/INDEX.md`**.
+
+For **`resources/`**, treat dated scope-resource folders as archive folders guided by `resources/INDEX.md`:
+
+- Folder naming: `YYYY-MM-DD-scope-name` (example: `2026-04-08-bugfix-more-emails-community-links`).
+- Each folder can include any resource files needed for that scope/template workflow.
+
+For **`diagrams/`** (Mermaid **`raw/`** / **`exported/`**), also follow **`.cursor/rules/diagrams-mermaid-syntax.mdc`** and **`.cursor/rules/diagrams-mermaid-export.mdc`** when those paths are in scope.
